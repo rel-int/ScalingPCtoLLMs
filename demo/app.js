@@ -1,4 +1,4 @@
-/* The page: one live network, three chapters. All numbers on screen come from engine.js. */
+/* The page: one live network, four chapters. All numbers on screen come from engine.js. */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -41,16 +41,29 @@ const CH = [
       { t: 'A small bias', cam: 'all', run: 1, play: 1, speed: 1, restart: 1, b: 'ΔPC descends the nudged energy up to O(β²), so its update carries the O(β) bias of equilibrium propagation, and it becomes TanPC as β → 0. Drag <b class="v">Nudge β</b>: with a gentle pull the two agree, with a strong one ΔPC bends away.' },
       { t: 'At scale', cam: 'all', run: 1, play: 1, speed: 1, b: 'In single precision, both methods pretrain Qwen3-0.6B on 1B tokens of FineWeb-Edu to a perplexity of 26.49 (TanPC) and 26.69 (ΔPC), against 26.38 for backpropagation. They train a ViT-Ti/16 on ImageNet-1k to 62.71% and 62.64% top-1, against 62.48%: the largest transformers trained with predictive coding to date.' },
     ] },
+  { id: 'train', name: 'Training', metric: 'loss', f32: true, beta: CFG.beta,
+    runs: [{ n: 'Backprop twin', c: C.chalk, o: null }, { n: 'Heavy ball, fp32', c: C.red, o: { ...fix, f32: true } }, { n: 'TanPC, fp32', c: C.green, o: { ...fix, form: 'tan', f32: true } }, { n: 'ΔPC, fp32', c: C.purple, o: { ...fix, form: 'live', f32: true } }],
+    steps: [
+      { t: 'Learning from scratch', cam: 'all', run: 2, retrain: 1, play: 1, b: 'So far the weights were fixed. Here they start random, so the network <b class="v">draws</b> noise. Each training step runs the free and nudged phases on all ten digits, adds up each vertex\'s update Δθ ∝ (∂x̂/∂θ)ᵀΠε, and takes one Adam step. The strip shows what the network now draws for every digit.' },
+      { t: 'Against a backprop twin', cam: 'all', run: 1, play: 1, b: 'Four copies of the same network, with the same initialisation and data: one trained by backpropagation, three by PC-EP in single precision, all with equilibrated precisions and heavy ball. <b class="t">TanPC</b> and <b class="t">ΔPC</b> follow the twin. Heavy ball, storing x* + Δx as one fp32 number, loses the early vertices\' errors to rounding and falls behind: the paper\'s Figure 3b, in miniature.' },
+      { t: 'Depth opens the gap', cam: 'all', run: 1, L: DEPTHS[1], retrain: 1, play: 1, b: 'With 12 vertices the scales span few decades, rounding loses little, and all four train alike. The gap comes from depth. Switch between 4, 12 and 24 vertices to retrain from the same start.' },
+    ] },
 ];
+const isTrain = () => chapter().metric === 'loss';
 
 /* ---------- state ---------- */
 const S = { ch: 0, step: 0, L: DEPTHS[1], digit: CFG.digit, beta: CFG.beta, run: 0, speed: 1, playing: false, sims: [], cell: null, dirty: true };
 const netOf = (L) => { const q = CFG.nets[L], n = PC.makeNet({ L, ...CFG.family }); for (let i = 1; i <= L; i++) { n.W[i].set(q.W[i - 1]); n.b[i].set(q.b[i - 1]); } return n; };
 const NETS = Object.fromEntries(DEPTHS.map((L) => [L, netOf(L)]));
-const chapter = () => CH[S.ch], shown = () => S.sims[S.run];
+const chapter = () => CH[S.ch], shown = () => S.sims[isTrain() ? 0 : S.run], netNow = () => (isTrain() ? TR.nets[S.run] : NETS[S.L]);
 
 function restart() {
-  const net = NETS[S.L], x0 = PC.digit(S.digit), y = PC.digit(S.digit + 1);
+  const net = netNow(), x0 = PC.digit(S.digit), y = PC.digit(S.digit + 1);
+  if (isTrain()) {                                          // one relaxation of the selected copy on the current digit, already settled
+    const r = chapter().runs[S.run], sim = new PC.Relax(net, x0, y, { ...(r.o || { ...fix, form: 'tan' }), beta: S.beta, lmax: 4 }), F0 = sim.energy(), B = PC.bottom(net, x0, y, { pi: sim.pi, beta: S.beta, form: 'tan' });
+    const rest = sim.delta.map((d, i) => (i ? 0.5 * S.beta ** 2 * PC.norm(d) ** 2 / sim.pi[i] : 0)), q = { sim, F0, Fs: B.F, rest, hist: [], at: null };
+    record(q); S.sims = [q]; S.E0 = S.beta * 0.5 * PC.norm(sim.delta[S.L]) ** 2; buildNet(); advance(Math.max(30, 3 * S.L)); return;
+  }
   S.sims = chapter().runs.map((r) => {
     const sim = new PC.Relax(net, x0, y, { ...r.o, beta: S.beta }), F0 = sim.energy(), B = PC.bottom(net, x0, y, { pi: sim.pi, beta: S.beta, form: sim.form });
     const rest = sim.delta.map((d, i) => { if (!i) return 0; if (B.x) { const p = PC.predict(net, i, B.x[i - 1], new Float64Array(N)); let s = 0; for (let k = 0; k < N; k++) s += (B.x[i][k] - p[k]) ** 2; return 0.5 * sim.pi[i] * s; } return 0.5 * S.beta ** 2 * PC.norm(d) ** 2 / sim.pi[i]; });
@@ -63,7 +76,33 @@ function record(q) {
   const v = chapter().metric === 'energy' ? q.left : q.miss; q.hist.push(v); if (q.at === null && v < 0.01) q.at = q.sim.t;
 }
 const CAP = 4000;
-function advance(n) { for (const q of S.sims) { for (let k = 0; k < n && q.sim.t < CAP; k++) { q.sim.step(); record(q); } } S.dirty = true; if (S.sims[0].sim.t >= CAP) play(false); }
+
+/* ---------- training: one worker per method, stepped together ---------- */
+const TR = { ws: [], k: 0, max: 240, wait: 0, on: false, hist: [], loss: [], draws: [], nets: [] }, TDELAY = [500, 120, 0], TSEED = 7;
+function trainStop() { TR.ws.forEach((w) => w.terminate()); TR.ws = []; TR.on = false; TR.wait = 0; }
+function trainInit() {
+  trainStop(); TR.k = 0; const runs = chapter().runs; TR.hist = runs.map(() => []); TR.loss = runs.map(() => NaN); TR.draws = runs.map(() => null);
+  TR.nets = runs.map(() => PC.makeNet({ L: S.L, ...CFG.family, seed: TSEED })); TR.wait = runs.length;
+  TR.ws = runs.map((r, j) => {
+    const w = new Worker('train.js'); w.onmessage = (e) => trained(j, e.data); w.onerror = () => { trainStop(); play(false); $('say').textContent = 'Training could not start in this browser.'; };
+    w.postMessage({ init: { L: S.L, family: CFG.family, seed: TSEED, lr: 3e-3, o: r.o && { ...r.o, beta: S.beta, lmax: 4, steps: Math.max(30, 3 * S.L) } } }); return w;
+  });
+}
+function trained(j, m) {
+  const n = TR.nets[j]; m.W.forEach((w, i) => n.W[i + 1].set(w)); m.b.forEach((v, i) => n.b[i + 1].set(v));
+  TR.loss[j] = m.loss; TR.hist[j][m.k] = m.loss; TR.draws[j] = m.draws;
+  if (--TR.wait) return;
+  TR.k = m.k; S.digit = TR.k % 10; showTrained();
+  if (TR.k >= TR.max) play(false); else if (TR.on) setTimeout(trainStep, TDELAY[S.speed]);
+}
+function trainStep() { if (TR.wait || !TR.ws.length || TR.k >= TR.max) return; TR.wait = TR.ws.length; TR.ws.forEach((w) => w.postMessage({ step: 1 })); }
+function showTrained() { if (!isTrain()) return; restart(); labels(); wire(); strip(); drawWires(); S.dirty = true; }
+function strip() {
+  const el = $('strip'), d = TR.draws[S.run]; if (!d) return;
+  if (el.children.length !== 20) { el.innerHTML = Array.from({ length: 20 }, () => '<canvas width="3" height="5"></canvas>').join(''); for (let q = 0; q < 10; q++) mini(el.children[q], PC.digit(q + 1)); }
+  for (let q = 0; q < 10; q++) mini(el.children[10 + q], d[q]);
+}
+function advance(n) { for (const q of S.sims) { for (let k = 0; k < n && q.sim.t < CAP; k++) { q.sim.step(); record(q); } } S.dirty = true; if (!isTrain() && S.sims[0].sim.t >= CAP) play(false); }
 
 /* ---------- scene ---------- */
 const stage = $('stage'), renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
@@ -95,7 +134,7 @@ const set = (m, j, p, sx, sy, sz, col, q = Q) => { m.setMatrixAt(j, M.compose(p,
 function buildNet() {
   if (G && G.L === S.L) return;
   group.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); group.clear();
-  const L = S.L; G = { L, gap: gapOf(L) }; const n = (L + 1) * N, net = NETS[L];
+  const L = S.L; G = { L, gap: gapOf(L) }; const n = (L + 1) * N;
   // the stage: a faint grid floor, a pool of green light under the network and a haze behind it
   const fy = BASE - BARH - 0.02, span = (L + 4) * G.gap + 12;
   const grid = new THREE.GridHelper(Math.max(80, span * 1.8), 64, '#2F5A35', '#18231A'); grid.material.transparent = true; grid.material.opacity = 0.5; grid.material.depthWrite = false; grid.position.y = fy; group.add(grid);
@@ -114,11 +153,8 @@ function buildNet() {
   for (let i = 0; i < L; i++) G.bars.setColorAt(i, RED);
   G.slots = inst(box.clone(), new THREE.MeshBasicMaterial({ color: '#A09F9B', transparent: true, opacity: 0.1, depthWrite: false }), L);
   G.marks = inst(new THREE.BoxGeometry(1, 0.07, 1), new THREE.MeshBasicMaterial({ color: '#E6E4DE' }), L);
-  // synapses: the strongest half
-  const ps = [], cs = []; const a = new THREE.Vector3(), b = new THREE.Vector3();
-  for (let i = 1; i <= L; i++) { const w = net.W[i], cut = Float64Array.from(w, Math.abs).sort()[Math.floor(N * N * 0.4)]; for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) { const v = w[r * N + c]; if (Math.abs(v) < cut) continue; at(i - 1, c, a); at(i, r, b); ps.push(a.x, a.y, a.z, b.x, b.y, b.z); K.set(v > 0 ? '#A6B8A2' : '#8A8780').multiplyScalar(clamp(Math.abs(v) / cut / 3, 0.2, 1)); cs.push(K.r, K.g, K.b, K.r, K.g, K.b); } }
-  const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(ps, 3)); lg.setAttribute('color', new THREE.Float32BufferAttribute(cs, 3));
-  G.syn = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.2, blending: THREE.AdditiveBlending, depthWrite: false })); group.add(G.syn);
+  G.syn = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.2, blending: THREE.AdditiveBlending, depthWrite: false })); G.syn.frustumCulled = false; group.add(G.syn); wire();
+  const a = new THREE.Vector3(), b = new THREE.Vector3();
   // the nudge: springs from the output to the right answer
   const sp = []; for (let k = 0; k < N; k++) { at(L, k, a); at(L + 1, k, b); for (let j = 0; j < 40; j++) for (const h of [j, j + 1]) sp.push(a.x + 0.3 + (b.x - a.x - 0.42) * h / 40, a.y + 0.07 * Math.sin(h * 1.4), a.z + 0.07 * Math.cos(h * 1.4)); }
   const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3)); G.spring = new THREE.LineSegments(sg, new THREE.LineBasicMaterial({ color: C.chalk, transparent: true, opacity: 0.6 })); group.add(G.spring);
@@ -127,6 +163,13 @@ function buildNet() {
   G.pick = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.035, 12, 64), new THREE.MeshBasicMaterial({ color: '#FFFFFF' })); G.pick.visible = false; group.add(G.pick);
   G.wires = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.95 })); G.wires.frustumCulled = false; group.add(G.wires);
   labels(); if (S.cell && S.cell.i > L) closeCell(); else drawWires();
+}
+
+/* synapses: the strongest 60% of each layer's weights, redrawn as the network learns */
+function wire() {
+  const net = netNow(), L = G.L, ps = [], cs = [], a = new THREE.Vector3(), b = new THREE.Vector3();
+  for (let i = 1; i <= L; i++) { const w = net.W[i], cut = Float64Array.from(w, Math.abs).sort()[Math.floor(N * N * 0.4)]; for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) { const v = w[r * N + c]; if (Math.abs(v) < cut) continue; at(i - 1, c, a); at(i, r, b); ps.push(a.x, a.y, a.z, b.x, b.y, b.z); K.set(v > 0 ? '#A6B8A2' : '#8A8780').multiplyScalar(clamp(Math.abs(v) / cut / 3, 0.2, 1)); cs.push(K.r, K.g, K.b, K.r, K.g, K.b); } }
+  const g = G.syn.geometry; g.setAttribute('position', new THREE.Float32BufferAttribute(ps, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(cs, 3)); g.computeBoundingSphere();
 }
 
 /* share of its final learning signal that layer i has received so far */
@@ -220,7 +263,7 @@ function openCell(i, k, zoom) {
 function closeCell() { S.cell = null; $('cell').hidden = true; if (G) { G.pick.visible = false; G.wires.visible = false; } }
 $('cx').onclick = () => { closeCell(); go(pose(chapter().steps[S.step].cam)); };
 function drawWires() {
-  if (!S.cell) { G.wires.visible = G.pick.visible = false; return; } const { i, k } = S.cell, net = NETS[S.L], p = [], c = [], a = new THREE.Vector3(), b = new THREE.Vector3(); let m = 0; for (let j = 0; j < N; j++) m = Math.max(m, Math.abs(net.W[i][k * N + j]));
+  if (!S.cell) { G.wires.visible = G.pick.visible = false; return; } const { i, k } = S.cell, net = netNow(), p = [], c = [], a = new THREE.Vector3(), b = new THREE.Vector3(); let m = 0; for (let j = 0; j < N; j++) m = Math.max(m, Math.abs(net.W[i][k * N + j]));
   at(i, k, b); G.pick.position.copy(b); for (let j = 0; j < N; j++) { const w = net.W[i][k * N + j] / m; at(i - 1, j, a); p.push(a.x, a.y, a.z, b.x, b.y, b.z); K.set(C.green).multiplyScalar(0.15 + 0.85 * Math.abs(w)); c.push(K.r, K.g, K.b, K.r, K.g, K.b); }
   if (i < S.L) { m = 0; for (let j = 0; j < N; j++) m = Math.max(m, Math.abs(net.W[i + 1][j * N + k])); for (let j = 0; j < N; j++) { const w = net.W[i + 1][j * N + k] / m; at(i + 1, j, a); p.push(b.x, b.y, b.z, a.x, a.y, a.z); K.copy(RED).multiplyScalar(0.1 + 0.8 * Math.abs(w)); c.push(K.r, K.g, K.b, K.r, K.g, K.b); } }
   G.wires.geometry.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); G.wires.geometry.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); G.wires.visible = G.pick.visible = true;
@@ -243,15 +286,22 @@ const cv = $('chart');
 function chart() {
   const d = Math.min(2, devicePixelRatio || 1), w = cv.clientWidth, h = cv.clientHeight; if (!w) return; if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
   const c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, w, h); c.font = '13px Inter,sans-serif'; c.lineJoin = 'round';
-  const series = S.sims.map((q) => q.hist), n = Math.max(60, Math.ceil(series[0].length / 50) * 50);
-  const lo = chapter().metric === 'energy' ? -3 : -6, hi = 0.1, l = 46, b = 22, X = (x) => l + (w - l - 6) * x / n, Y = (v) => 8 + (h - b - 8) * (1 - clamp((Math.log10(v) - lo) / (hi - lo), 0, 1));
-  const ticks = lo === -3 ? [[1, '100%'], [0.1, '10%'], [0.01, '1%'], [0.001, '0.1%']] : [[1, '100%'], [0.01, '1%'], [1e-4, '0.01%'], [1e-6, '10⁻⁴ %']];
+  const tr = isTrain(), series = tr ? TR.hist : S.sims.map((q) => q.hist), n = tr ? Math.max(40, Math.ceil(TR.k / 40) * 40) : Math.max(60, Math.ceil(series[0].length / 50) * 50);
+  const lo = tr ? -4 : chapter().metric === 'energy' ? -3 : -6, hi = tr ? 1.1 : 0.1, l = 46, b = 22, X = (x) => l + (w - l - 6) * x / n, Y = (v) => 8 + (h - b - 8) * (1 - clamp((Math.log10(v) - lo) / (hi - lo), 0, 1));
+  const ticks = tr ? [[10, '10'], [1, '1'], [0.1, '0.1'], [0.01, '0.01'], [0.001, '0.001'], [1e-4, '10⁻⁴']] : lo === -3 ? [[1, '100%'], [0.1, '10%'], [0.01, '1%'], [0.001, '0.1%']] : [[1, '100%'], [0.01, '1%'], [1e-4, '0.01%'], [1e-6, '10⁻⁴ %']];
   c.strokeStyle = 'rgba(160,159,155,.22)'; c.fillStyle = '#A09F9B'; c.lineWidth = 1; for (const [v, t] of ticks) { c.beginPath(); c.moveTo(l, Y(v)); c.lineTo(w, Y(v)); c.stroke(); c.textAlign = 'right'; c.fillText(t, l - 6, Y(v) + 4); }
-  c.textAlign = 'left'; c.fillText('0', l, h - 4); c.textAlign = 'right'; c.fillText(`${n} steps`, w - 6, h - 4);
+  c.textAlign = 'left'; c.fillText('0', l, h - 4); c.textAlign = 'right'; c.fillText(`${n} ${tr ? 'training steps' : 'steps'}`, w - 6, h - 4);
   series.forEach((s, j) => { c.strokeStyle = chapter().runs[j].c; c.lineWidth = j === S.run ? 3 : 1.8; c.globalAlpha = j === S.run ? 1 : 0.8; c.beginPath(); const st = Math.max(1, Math.floor(s.length / 400)); for (let i = 0; i < s.length; i += st) { if (isFinite(s[i])) c.lineTo(X(i), Y(s[i])); } c.stroke(); }); c.globalAlpha = 1;
 }
 function panel() {
-  const m = chapter().metric;
+  const m = chapter().metric; $('strip').hidden = $('scap').hidden = m !== 'loss';
+  if (m === 'loss') {
+    $('ctitle').textContent = 'Training loss, mean over the ten digits';
+    document.querySelectorAll('#runs button').forEach((b, j) => { b.setAttribute('aria-pressed', j === S.run); const v = TR.loss[j]; b.querySelector('em').textContent = isFinite(v) ? (v >= 0.01 ? v.toFixed(2) : v.toExponential(0)) : ''; });
+    $('scap').textContent = `For each input 0 to 9: the label (top) and what ${chapter().runs[S.run].n.split(',')[0]} draws (bottom)`;
+    $('say').textContent = !TR.ws.length ? 'Training is not running.' : !TR.k ? 'Random weights: the network draws noise. Press Play to train.' : TR.k >= TR.max ? `Done: ${TR.max} training steps. Restart to train again from the same start.` : `Training step ${TR.k} of ${TR.max}.`;
+    return;
+  }
   $('ctitle').textContent = m === 'energy' ? 'Energy left to descend' : 'Misalignment with backprop, 1 − cos';
   document.querySelectorAll('#runs button').forEach((b, j) => { b.setAttribute('aria-pressed', j === S.run); const em = b.querySelector('em');
     const q = S.sims[j], v = m === 'energy' ? q.left : q.miss; em.textContent = q.sim.t ? (v >= 0.001 ? `${(100 * v).toFixed(v < 0.1 ? 1 : 0)}%` : '<0.1%') : ''; });
@@ -263,24 +313,24 @@ function panel() {
 }
 const seg = (el, items, get, act) => { el.innerHTML = items.map((t) => `<button>${t}</button>`).join(''); const up = () => [...el.children].forEach((b, j) => b.setAttribute('aria-pressed', j === get())); [...el.children].forEach((b, j) => { b.onclick = () => { act(j); up(); }; }); up(); return up; };
 const SPEED = [6, 40, 600]; let acc = 0;
-const upDepth = seg($('depth'), DEPTHS, () => DEPTHS.indexOf(S.L), (j) => { S.L = DEPTHS[j]; restart(); go(pose(chapter().steps[S.step].cam)); play(true); });
+const upDepth = seg($('depth'), DEPTHS, () => DEPTHS.indexOf(S.L), (j) => { S.L = DEPTHS[j]; if (isTrain()) trainInit(); restart(); go(pose(chapter().steps[S.step].cam)); play(true); });
 const upSpeed = seg($('speed'), ['Slow', 'Normal', 'Fast'], () => S.speed, (j) => { S.speed = j; });
-function play(on) { S.playing = on; $('play').textContent = on ? 'Pause' : 'Play'; }
-$('play').onclick = () => { if (S.sims[0].sim.t >= CAP) restart(); play(!S.playing); };
-$('one').onclick = () => { play(false); advance(1); }; $('again').onclick = () => { restart(); play(true); };
+function play(on) { if (on && isTrain() && TR.k >= TR.max && TR.ws.length && !TR.wait) on = false; S.playing = on; $('play').textContent = on ? 'Pause' : 'Play'; if (isTrain()) { TR.on = on; if (on) trainStep(); } }
+$('play').onclick = () => { if (isTrain()) { if (TR.k >= TR.max) trainInit(); } else if (S.sims[0].sim.t >= CAP) restart(); play(!S.playing); };
+$('one').onclick = () => { play(false); if (isTrain()) trainStep(); else advance(1); }; $('again').onclick = () => { if (isTrain()) trainInit(); restart(); play(true); };
 $('beta').oninput = (e) => { S.beta = 10 ** +e.target.value; $('bval').textContent = S.beta.toPrecision(1); play(false); restart(); advance(200); };
-function runsUI() { const el = $('runs'); el.innerHTML = chapter().runs.map((r) => `<button><i style="background:${r.c}"></i><span>${r.n}</span><em></em></button>`).join(''); [...el.children].forEach((b, j) => { b.onclick = () => { S.run = j; S.dirty = true; }; }); }
+function runsUI() { const el = $('runs'); el.innerHTML = chapter().runs.map((r) => `<button><i style="background:${r.c}"></i><span>${r.n}</span><em></em></button>`).join(''); [...el.children].forEach((b, j) => { b.onclick = () => { S.run = j; if (isTrain()) showTrained(); S.dirty = true; }; }); }
 
 /* ---------- the guide ---------- */
 function goStep(k) {
   const c = chapter(); S.step = clamp(k, 0, c.steps.length - 1); const s = c.steps[S.step]; $('gt').textContent = s.t; $('gb').innerHTML = `<p>${s.b}</p>`; S.run = s.run;
   $('dots').innerHTML = c.steps.map((q, j) => `<button aria-label="Step ${j + 1}: ${q.t}"${j === S.step ? ' aria-current="step"' : ''}><i></i></button>`).join(''); [...$('dots').children].forEach((b, j) => { b.onclick = () => goStep(j); });
-  if (s.L) { S.L = s.L; upDepth(); } if (s.restart || s.L || k === 0) restart(); if (s.speed !== undefined) { S.speed = s.speed; upSpeed(); } play(!!s.play);
+  if (s.L) { S.L = s.L; upDepth(); } if (s.retrain || (isTrain() && s.L)) trainInit(); if (s.restart || s.L || k === 0) restart(); else if (isTrain()) showTrained(); if (s.speed !== undefined) { S.speed = s.speed; upSpeed(); } play(!!s.play);
   if (s.cell) openCell(1, 7, false); else closeCell(); go(pose(s.cam)); $('back').disabled = !S.ch && !S.step;
-  const last = S.step === c.steps.length - 1; $('next').textContent = last ? (S.ch < 2 ? `Next: ${CH[S.ch + 1].name}` : 'Start over') : 'Next'; S.dirty = true;
+  const last = S.step === c.steps.length - 1; $('next').textContent = last ? (S.ch < CH.length - 1 ? `Next: ${CH[S.ch + 1].name}` : 'Start over') : 'Next'; S.dirty = true;
 }
-function goChapter(j, step = 0) { S.ch = j; S.beta = chapter().beta; $('beta').value = Math.log10(S.beta); $('bval').textContent = S.beta.toPrecision(1); $('brow').hidden = !j; S.L = DEPTHS[j ? 2 : 1]; upDepth(); runsUI(); restart(); [...$('chap').children].forEach((b, k) => b.setAttribute('aria-selected', k === j)); goStep(step); try { if (location.hash.slice(1) !== CH[j].id) history.replaceState(null, '', `#${CH[j].id}`); } catch (e) { /* hash is a convenience */ } }
-$('next').onclick = () => { if (S.step < chapter().steps.length - 1) goStep(S.step + 1); else goChapter((S.ch + 1) % 3); };
+function goChapter(j, step = 0) { trainStop(); S.ch = j; S.run = 0; S.beta = chapter().beta; $('beta').value = Math.log10(S.beta); $('bval').textContent = S.beta.toPrecision(1); $('brow').hidden = !j || isTrain(); S.L = DEPTHS[j ? 2 : 1]; upDepth(); runsUI(); if (isTrain()) trainInit(); restart(); [...$('chap').children].forEach((b, k) => b.setAttribute('aria-selected', k === j)); goStep(step); try { if (location.hash.slice(1) !== CH[j].id) history.replaceState(null, '', `#${CH[j].id}`); } catch (e) { /* hash is a convenience */ } }
+$('next').onclick = () => { if (S.step < chapter().steps.length - 1) goStep(S.step + 1); else goChapter((S.ch + 1) % CH.length); };
 $('back').onclick = () => { if (S.step) goStep(S.step - 1); else if (S.ch) goChapter(S.ch - 1, CH[S.ch - 1].steps.length - 1); };
 $('chap').innerHTML = CH.map((c) => `<button role="tab">${c.name}</button>`).join(''); [...$('chap').children].forEach((b, j) => { b.onclick = () => goChapter(j); });
 addEventListener('hashchange', () => { const j = CH.findIndex((c) => c.id === location.hash.slice(1)); if (j >= 0 && j !== S.ch) goChapter(j); });
@@ -290,7 +340,7 @@ addEventListener('keydown', (e) => { if (e.target.matches('input,button')) retur
 let last = performance.now(), slow = 0, lastUI = 0;
 function frame(now) {
   requestAnimationFrame(frame); const dt = Math.min(0.1, (now - last) / 1000); last = now;
-  if (S.playing) { acc += dt * SPEED[S.speed]; const n = Math.min(60, Math.floor(acc)); if (n) { acc = Math.min(acc - n, 1); advance(n); } }
+  if (S.playing && !isTrain()) { acc += dt * SPEED[S.speed]; const n = Math.min(60, Math.floor(acc)); if (n) { acc = Math.min(acc - n, 1); advance(n); } }
   if (S.dirty) { paint(); cellCard(); if (now - lastUI > 60 || !S.playing) { panel(); chart(); lastUI = now; S.dirty = false; } }
   if (!reduced || S.playing || S.dirty) sparks(reduced ? 0 : now / 1000);
   if (!reduced) { dust.rotation.y = Math.sin(now / 40000) * 0.08; dust.position.y = Math.sin(now / 9000) * 0.6; }
@@ -300,4 +350,4 @@ function frame(now) {
 new ResizeObserver(() => { resize(); if (G && !S.cell) { const [p, t] = pose(chapter().steps[S.step].cam); camera.position.copy(p); ctl.target.copy(t); fly = null; } }).observe(stage);
 restart(); resize(); { const [p, t] = pose('all'); camera.position.copy(p).multiplyScalar(1.5); ctl.target.copy(t); }
 goChapter(Math.max(0, CH.findIndex((c) => c.id === location.hash.slice(1)))); $('load').remove(); requestAnimationFrame(frame);
-window.__demo = { S, CH, PC, NETS, goStep, goChapter, advance, restart, openCell, play }; window.__ready = true;
+window.__demo = { S, CH, PC, NETS, TR, goStep, goChapter, advance, restart, openCell, play }; window.__ready = true;

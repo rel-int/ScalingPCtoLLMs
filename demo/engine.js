@@ -1,5 +1,5 @@
 /* PC-EP, equilibrated precisions, heavy ball, TanPC and ΔPC in plain JavaScript, ported from the relaxation of the
- * reference transformer (proxy/common.py),
+ * reference transformer (proxy/common.py: relax, equilibrate, heavy_ball, relax_live, live_readout).
  * onto a chain x_i <- G_i(x_{i-1}) = skip * x_{i-1} + W_i phi(x_{i-1}) + b_i, i = 1..L, with cost C = 1/2 |x_L - y|^2.
  * Runs unchanged in the browser (window.PC) and in node (require). No DOM here. */
 (function (root, make) {
@@ -130,7 +130,7 @@
       const P = precisions(net, this.free); this.gain = P.gain; this.sigmaEq = P.sigma;
       this.s = this.prec ? P.sigma : new Float64Array(L + 1).fill(1);
       this.pi = this.s.map((v) => 1 / (v * v));
-      this.lmax = this.lmaxSafety * lambdaMax(net, this.free, this.pi, this.s);
+      this.lmax = o.lmax ?? this.lmaxSafety * lambdaMax(net, this.free, this.pi, this.s);   // o.lmax: a fixed band top, as in training
       const hb = this.mom ? heavyBall(this.lmin ?? 1 / L ** 2, this.lmax) : { alpha: 1 / this.lmax, mu: 0 };
       this.alpha = o.alpha ?? hb.alpha; this.mu = o.mu ?? hb.mu;
       this.gC0 = T.from(this.free[L], (v, k) => v - this.y[k]); this.gC = T.from(this.gC0);

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scaling predictive coding</title>
-<meta name="description" content="An interactive tutorial on scaling predictive coding: PC-EP with equilibrated precisions and heavy ball, TanPC and ΔPC, on a small network relaxing its energy live in the browser.">
+<meta name="description" content="An interactive tutorial on scaling predictive coding: PC-EP with equilibrated precisions and heavy ball, TanPC and ΔPC, and training against a backprop twin, on a small network relaxing its energy live in the browser.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -32,7 +32,8 @@ header>*{pointer-events:auto}nav{display:flex;gap:6px}
 #panel .row{display:flex;gap:6px;align-items:center;margin-top:12px}.row>span{color:var(--mute);width:62px;flex:none}.row>div{display:flex;gap:6px;flex:1}.row>div button{flex:1;padding:6px 4px}
 #runs{display:grid;gap:6px;margin-top:12px}#runs button{display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center;text-align:left;width:100%}
 #runs i{width:12px;height:12px;border-radius:50%}#runs button[aria-pressed=true]{background:rgba(237,235,229,.1);color:var(--ink);border-color:rgba(237,235,229,.75)}#runs em{font:500 13px "JetBrains Mono",monospace;font-style:normal;color:var(--mute)}
-#ctitle{font-weight:600;margin-top:14px}#chart{width:100%;height:190px;display:block}
+#ctitle{font-weight:600;margin-top:14px}
+#scap{margin:14px 0 6px;font-size:13px;color:var(--mute)}#strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px 6px}#strip canvas{width:100%;aspect-ratio:3/5;image-rendering:pixelated;border:1px solid rgba(237,235,229,.3);border-radius:3px}#strip canvas:nth-child(n+11){border-color:rgba(82,189,82,.6)}#chart{width:100%;height:190px;display:block}
 #say{color:var(--mute);min-height:44px;font-size:14px;margin:4px 0 0}
 input[type=range]{width:100%;accent-color:var(--ink);height:32px}
 #cell{position:fixed;z-index:4;width:310px;padding:14px 16px;left:24px;top:84px}#cell .x{position:absolute;right:8px;top:8px;border:0;min-height:36px}
@@ -60,6 +61,7 @@ header{position:static;padding:12px 16px;flex-wrap:wrap;gap:10px}nav{width:100%}
 <div class="row"><span>Speed</span><div id="speed"></div></div>
 <div class="row" id="brow"><span>Nudge β</span><div><input id="beta" type="range" min="-3" max="0" step="0.1" aria-label="Nudge strength β"></div><output id="bval" for="beta"></output></div>
 <div id="runs"></div>
+<p id="scap" hidden></p><div id="strip" hidden aria-label="For each input digit, the label and what the network draws"></div>
 <div id="ctitle"></div><canvas id="chart" role="img" aria-label="Progress of each method"></canvas>
 <p id="say"></p>
 </section>

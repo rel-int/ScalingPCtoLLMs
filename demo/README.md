@@ -1,6 +1,6 @@
 # Scaling predictive coding — interactive demo
 
-An interactive 3D, in-browser tutorial on the method of the paper, in three chapters: PC-EP with equilibrated precisions and heavy ball, TanPC, and ΔPC. A small network that sees a digit and draws the next one relaxes its energy live; you change its depth, race the methods, drag the nudge $\beta$ and click a value node to look inside.
+An interactive 3D, in-browser tutorial on the method of the paper, in four chapters: PC-EP with equilibrated precisions and heavy ball, TanPC, ΔPC, and training from scratch against a backprop twin. A small network that sees a digit and draws the next one relaxes its energy live; you change its depth, race the methods, drag the nudge $\beta$ and click a value node to look inside.
 
 ## Running it
 
@@ -26,6 +26,7 @@ Everything is bundled except the web fonts, which `index.html` imports from Goog
 - `index.html`: the page and its styles.
 - `engine.js`: the network, PC-EP, equilibrated precisions, heavy ball, TanPC and ΔPC, with the states stored in float64 or float32. No DOM; it also runs in node.
 - `app.js`: the chapters, the 3D scene and the controls.
+- `train.js`: a web worker that trains one copy of the network (one Adam step on all ten digits per request); the training chapter runs one per method, from the same initialisation.
 - `nets.json`: the networks.
 
 ## Third-party code
