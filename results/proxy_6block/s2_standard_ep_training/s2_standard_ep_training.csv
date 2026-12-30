@@ -1,0 +1,56 @@
+series,color,linestyle,step,ppl,cos
+backprop,#c44e52,--,1,13451.649538360467,0.9999999999999999
+backprop,#c44e52,--,100,1310.5248504747053,1.0
+backprop,#c44e52,--,200,186.12221128249465,1.0
+backprop,#c44e52,--,300,104.98181684785962,1.0
+backprop,#c44e52,--,400,79.93163670507192,1.0000000000000002
+backprop,#c44e52,--,500,67.84833964663954,1.0000000000000002
+backprop,#c44e52,--,600,61.90247140053779,1.0
+backprop,#c44e52,--,700,57.94658149152555,1.0
+backprop,#c44e52,--,800,56.093017073384395,1.0
+backprop,#c44e52,--,900,55.28825439257901,1.0
+backprop,#c44e52,--,1000,55.13966249155391,0.9999999999999999
+"PC-EP uniform precisions, 50 relaxation steps",#b9c8e0,-,1,13391.302337343368,0.27506903062702703
+"PC-EP uniform precisions, 50 relaxation steps",#b9c8e0,-,100,1510.8751294996964,0.3037048545729019
+"PC-EP uniform precisions, 50 relaxation steps",#b9c8e0,-,200,286.8595782821641,0.3205360424951235
+"PC-EP uniform precisions, 50 relaxation steps",#b9c8e0,-,300,173.91619995339107,0.24140352595500641
+"PC-EP uniform precisions, 50 relaxation steps",#b9c8e0,-,400,135.35127736333706,0.22901712381874254
+"PC-EP uniform precisions, 50 relaxation steps",#b9c8e0,-,500,116.93624974068359,0.2182980149096072
+"PC-EP uniform precisions, 50 relaxation steps",#b9c8e0,-,600,107.08162412067217,0.22411144902790073
+"PC-EP uniform precisions, 50 relaxation steps",#b9c8e0,-,700,102.61168866627952,0.2254477651444997
+"PC-EP uniform precisions, 50 relaxation steps",#b9c8e0,-,800,100.71173419044835,0.22412871888301367
+"PC-EP uniform precisions, 50 relaxation steps",#b9c8e0,-,900,99.93239983543842,0.22111631217004057
+"PC-EP uniform precisions, 50 relaxation steps",#b9c8e0,-,1000,99.8014949563139,0.2215476348628653
+"PC-EP uniform precisions, 100 relaxation steps",#b9c8e0,--,1,13301.890794102632,0.3188629854863973
+"PC-EP uniform precisions, 100 relaxation steps",#b9c8e0,--,100,1615.222217299305,0.3757062825050707
+"PC-EP uniform precisions, 100 relaxation steps",#b9c8e0,--,200,243.11017120909304,0.33672300902543245
+"PC-EP uniform precisions, 100 relaxation steps",#b9c8e0,--,300,146.10630484708557,0.2682171125560424
+"PC-EP uniform precisions, 100 relaxation steps",#b9c8e0,--,400,118.44057791188679,0.2753420564906599
+"PC-EP uniform precisions, 100 relaxation steps",#b9c8e0,--,500,107.39151087779523,0.27532553385205183
+"PC-EP uniform precisions, 100 relaxation steps",#b9c8e0,--,600,101.46994659602491,0.2865993446668822
+"PC-EP uniform precisions, 100 relaxation steps",#b9c8e0,--,700,98.44581548269473,0.28586300790797015
+"PC-EP uniform precisions, 100 relaxation steps",#b9c8e0,--,800,96.84254827974956,0.2821761035125428
+"PC-EP uniform precisions, 100 relaxation steps",#b9c8e0,--,900,96.15044827410244,0.2816553041068573
+"PC-EP uniform precisions, 100 relaxation steps",#b9c8e0,--,1000,96.06243515272939,0.2786011310149626
+"PC-EP uniform precisions, 250 relaxation steps",#b9c8e0,:,1,13569.143365289481,0.4519210560153793
+"PC-EP uniform precisions, 250 relaxation steps",#b9c8e0,:,100,1421.300486042311,0.45547984456826673
+"PC-EP uniform precisions, 250 relaxation steps",#b9c8e0,:,200,203.81012055787815,0.28178992936020253
+"PC-EP uniform precisions, 250 relaxation steps",#b9c8e0,:,300,124.27493186473448,0.2784624388406898
+"PC-EP uniform precisions, 250 relaxation steps",#b9c8e0,:,400,102.97879399602856,0.2943035160879289
+"PC-EP uniform precisions, 250 relaxation steps",#b9c8e0,:,500,92.87105692989923,0.31475758891124106
+"PC-EP uniform precisions, 250 relaxation steps",#b9c8e0,:,600,88.1110680654959,0.3157084090604751
+"PC-EP uniform precisions, 250 relaxation steps",#b9c8e0,:,700,85.28352918996406,0.31259412166466216
+"PC-EP uniform precisions, 250 relaxation steps",#b9c8e0,:,800,84.03546457588497,0.3103195602904164
+"PC-EP uniform precisions, 250 relaxation steps",#b9c8e0,:,900,83.5170069140314,0.3094154347085771
+"PC-EP uniform precisions, 250 relaxation steps",#b9c8e0,:,1000,83.38862143077283,0.3119600376949487
+"PC-EP uniform precisions, 1000 relaxation steps",#b9c8e0,-.,1,16921.544185898434,0.5138733955552568
+"PC-EP uniform precisions, 1000 relaxation steps",#b9c8e0,-.,100,1348.4176476481498,0.5888422396772551
+"PC-EP uniform precisions, 1000 relaxation steps",#b9c8e0,-.,200,194.3861718947622,0.4786013126546602
+"PC-EP uniform precisions, 1000 relaxation steps",#b9c8e0,-.,300,115.18970847889983,0.49784648746148924
+"PC-EP uniform precisions, 1000 relaxation steps",#b9c8e0,-.,400,93.50302660895888,0.4351550586382143
+"PC-EP uniform precisions, 1000 relaxation steps",#b9c8e0,-.,500,85.15757936817536,0.41648032546177216
+"PC-EP uniform precisions, 1000 relaxation steps",#b9c8e0,-.,600,80.62500953184767,0.4124316672603371
+"PC-EP uniform precisions, 1000 relaxation steps",#b9c8e0,-.,700,78.19027433839375,0.39962319697523385
+"PC-EP uniform precisions, 1000 relaxation steps",#b9c8e0,-.,800,76.88563118030278,0.40118223431633043
+"PC-EP uniform precisions, 1000 relaxation steps",#b9c8e0,-.,900,76.32569657139614,0.3936609228606357
+"PC-EP uniform precisions, 1000 relaxation steps",#b9c8e0,-.,1000,76.27553153940582,0.39562876706872036

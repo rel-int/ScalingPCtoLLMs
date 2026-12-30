@@ -1,0 +1,88 @@
+===== launch 2026-12-16 17:26:47 | pid=3017566 | dp=3 bs=192 accum=8 T=512 seed=123 target_steps=10173/25431 =====
+Qwen3-0.6B (596,049,920 params, tie_emb=True, br=0.1890) | grad=bp attn_bf16=True dp=3 accum=8 micro_bs=8 global_bs=192 T=512
+step      1  tok  0.000B  val_loss 12.1312  ppl 185570.73    52951 ms/step     1856 tok/s  elapsed 0.9m
+wnorm      1  qnorm_max 1.00  knorm_max 1.00  emb 8.43  attn_max 1.98  mlp_max 3.06
+step    250  tok  0.025B  val_loss 4.5866  ppl    98.16     1187 ms/step    82820 tok/s  elapsed 5.8m
+wnorm    250  qnorm_max 1.11  knorm_max 1.11  emb 248.23  attn_max 12.00  mlp_max 13.41
+step    500  tok  0.049B  val_loss 4.0416  ppl    56.92     1173 ms/step    83773 tok/s  elapsed 10.7m
+wnorm    500  qnorm_max 1.21  knorm_max 1.21  emb 345.24  attn_max 28.46  mlp_max 30.32
+step    750  tok  0.074B  val_loss 3.8627  ppl    47.60     1171 ms/step    83935 tok/s  elapsed 15.6m
+wnorm    750  qnorm_max 1.28  knorm_max 1.28  emb 388.77  attn_max 48.11  mlp_max 44.43
+step   1000  tok  0.098B  val_loss 3.7751  ppl    43.60     1167 ms/step    84217 tok/s  elapsed 20.4m
+wnorm   1000  qnorm_max 1.31  knorm_max 1.32  emb 421.28  attn_max 58.09  mlp_max 53.72
+step   1250  tok  0.123B  val_loss 3.7000  ppl    40.45     1167 ms/step    84247 tok/s  elapsed 25.3m
+wnorm   1250  qnorm_max 1.33  knorm_max 1.34  emb 449.17  attn_max 64.01  mlp_max 62.48
+step   1500  tok  0.147B  val_loss 3.6560  ppl    38.71     1166 ms/step    84301 tok/s  elapsed 30.2m
+wnorm   1500  qnorm_max 1.36  knorm_max 1.37  emb 474.22  attn_max 64.07  mlp_max 64.00
+step   1750  tok  0.172B  val_loss 3.6164  ppl    37.20     1160 ms/step    84721 tok/s  elapsed 35.0m
+wnorm   1750  qnorm_max 1.38  knorm_max 1.39  emb 499.70  attn_max 64.20  mlp_max 64.00
+step   2000  tok  0.197B  val_loss 3.5908  ppl    36.26     1159 ms/step    84814 tok/s  elapsed 39.8m
+wnorm   2000  qnorm_max 1.42  knorm_max 1.41  emb 524.58  attn_max 64.35  mlp_max 64.00
+step   2250  tok  0.221B  val_loss 3.5748  ppl    35.69     1159 ms/step    84823 tok/s  elapsed 44.7m
+wnorm   2250  qnorm_max 1.45  knorm_max 1.44  emb 547.48  attn_max 64.04  mlp_max 64.00
+step   2500  tok  0.246B  val_loss 3.5539  ppl    34.95     1157 ms/step    84970 tok/s  elapsed 49.5m
+wnorm   2500  qnorm_max 1.48  knorm_max 1.45  emb 567.33  attn_max 64.19  mlp_max 64.01
+step   2750  tok  0.270B  val_loss 3.5379  ppl    34.40     1156 ms/step    85070 tok/s  elapsed 54.3m
+wnorm   2750  qnorm_max 1.50  knorm_max 1.47  emb 581.22  attn_max 64.06  mlp_max 64.00
+step   3000  tok  0.295B  val_loss 3.5265  ppl    34.01     1154 ms/step    85197 tok/s  elapsed 59.1m
+wnorm   3000  qnorm_max 1.52  knorm_max 1.48  emb 593.26  attn_max 64.04  mlp_max 64.03
+step   3250  tok  0.319B  val_loss 3.5102  ppl    33.45     1151 ms/step    85412 tok/s  elapsed 63.9m
+wnorm   3250  qnorm_max 1.53  knorm_max 1.49  emb 603.68  attn_max 64.08  mlp_max 64.00
+step   3500  tok  0.344B  val_loss 3.4839  ppl    32.59     1153 ms/step    85257 tok/s  elapsed 68.7m
+wnorm   3500  qnorm_max 1.54  knorm_max 1.51  emb 614.16  attn_max 64.04  mlp_max 64.03
+step   3750  tok  0.369B  val_loss 3.4807  ppl    32.48     1150 ms/step    85451 tok/s  elapsed 73.5m
+wnorm   3750  qnorm_max 1.54  knorm_max 1.52  emb 621.49  attn_max 64.08  mlp_max 64.00
+step   4000  tok  0.393B  val_loss 3.4692  ppl    32.11     1149 ms/step    85576 tok/s  elapsed 78.3m
+wnorm   4000  qnorm_max 1.54  knorm_max 1.53  emb 628.12  attn_max 64.04  mlp_max 64.00
+step   4250  tok  0.418B  val_loss 3.4512  ppl    31.54     1148 ms/step    85597 tok/s  elapsed 83.1m
+wnorm   4250  qnorm_max 1.55  knorm_max 1.54  emb 633.07  attn_max 64.13  mlp_max 64.00
+step   4500  tok  0.442B  val_loss 3.4447  ppl    31.34     1148 ms/step    85634 tok/s  elapsed 87.8m
+wnorm   4500  qnorm_max 1.55  knorm_max 1.55  emb 636.71  attn_max 64.15  mlp_max 64.01
+step   4750  tok  0.467B  val_loss 3.4391  ppl    31.16     1145 ms/step    85858 tok/s  elapsed 92.6m
+wnorm   4750  qnorm_max 1.55  knorm_max 1.55  emb 639.84  attn_max 64.27  mlp_max 64.00
+step   5000  tok  0.492B  val_loss 3.4310  ppl    30.91     1146 ms/step    85801 tok/s  elapsed 97.4m
+wnorm   5000  qnorm_max 1.57  knorm_max 1.56  emb 644.04  attn_max 64.06  mlp_max 64.00
+step   5250  tok  0.516B  val_loss 3.4070  ppl    30.18     1143 ms/step    86007 tok/s  elapsed 102.2m
+wnorm   5250  qnorm_max 1.57  knorm_max 1.58  emb 647.42  attn_max 64.06  mlp_max 64.00
+step   5500  tok  0.541B  val_loss 3.4081  ppl    30.21     1140 ms/step    86237 tok/s  elapsed 106.9m
+wnorm   5500  qnorm_max 1.59  knorm_max 1.58  emb 652.36  attn_max 64.57  mlp_max 64.00
+step   5750  tok  0.565B  val_loss 3.3986  ppl    29.92     1140 ms/step    86257 tok/s  elapsed 111.7m
+wnorm   5750  qnorm_max 1.61  knorm_max 1.59  emb 657.65  attn_max 64.32  mlp_max 64.00
+step   6000  tok  0.590B  val_loss 3.3899  ppl    29.66     1138 ms/step    86360 tok/s  elapsed 116.4m
+wnorm   6000  qnorm_max 1.62  knorm_max 1.60  emb 665.85  attn_max 64.15  mlp_max 64.00
+step   6250  tok  0.614B  val_loss 3.3857  ppl    29.54     1137 ms/step    86443 tok/s  elapsed 121.1m
+wnorm   6250  qnorm_max 1.62  knorm_max 1.60  emb 673.78  attn_max 64.11  mlp_max 64.00
+step   6500  tok  0.639B  val_loss 3.3708  ppl    29.10     1135 ms/step    86594 tok/s  elapsed 125.9m
+wnorm   6500  qnorm_max 1.63  knorm_max 1.61  emb 680.84  attn_max 64.09  mlp_max 64.00
+step   6750  tok  0.664B  val_loss 3.3851  ppl    29.52     1136 ms/step    86554 tok/s  elapsed 130.6m
+wnorm   6750  qnorm_max 1.64  knorm_max 1.62  emb 685.04  attn_max 64.06  mlp_max 64.00
+step   7000  tok  0.688B  val_loss 3.3769  ppl    29.28     1135 ms/step    86627 tok/s  elapsed 135.3m
+wnorm   7000  qnorm_max 1.65  knorm_max 1.63  emb 687.25  attn_max 64.13  mlp_max 64.00
+step   7250  tok  0.713B  val_loss 3.3622  ppl    28.85     1133 ms/step    86750 tok/s  elapsed 140.0m
+wnorm   7250  qnorm_max 1.65  knorm_max 1.63  emb 686.70  attn_max 64.12  mlp_max 64.00
+step   7500  tok  0.737B  val_loss 3.3577  ppl    28.72     1132 ms/step    86847 tok/s  elapsed 144.8m
+wnorm   7500  qnorm_max 1.66  knorm_max 1.64  emb 686.73  attn_max 64.09  mlp_max 64.00
+step   7750  tok  0.762B  val_loss 3.3396  ppl    28.21     1133 ms/step    86785 tok/s  elapsed 149.5m
+wnorm   7750  qnorm_max 1.66  knorm_max 1.65  emb 685.36  attn_max 64.13  mlp_max 64.00
+step   8000  tok  0.786B  val_loss 3.3337  ppl    28.04     1132 ms/step    86837 tok/s  elapsed 154.2m
+wnorm   8000  qnorm_max 1.68  knorm_max 1.65  emb 686.50  attn_max 64.03  mlp_max 64.00
+step   8250  tok  0.811B  val_loss 3.3255  ppl    27.81     1132 ms/step    86848 tok/s  elapsed 158.9m
+wnorm   8250  qnorm_max 1.68  knorm_max 1.66  emb 685.93  attn_max 64.05  mlp_max 64.00
+step   8500  tok  0.836B  val_loss 3.3146  ppl    27.51     1131 ms/step    86892 tok/s  elapsed 163.6m
+wnorm   8500  qnorm_max 1.69  knorm_max 1.65  emb 687.04  attn_max 64.08  mlp_max 64.00
+step   8750  tok  0.860B  val_loss 3.3132  ppl    27.47     1131 ms/step    86943 tok/s  elapsed 168.3m
+wnorm   8750  qnorm_max 1.69  knorm_max 1.66  emb 688.36  attn_max 64.09  mlp_max 64.00
+step   9000  tok  0.885B  val_loss 3.3088  ppl    27.35     1129 ms/step    87101 tok/s  elapsed 173.0m
+wnorm   9000  qnorm_max 1.70  knorm_max 1.66  emb 690.56  attn_max 64.05  mlp_max 64.00
+step   9250  tok  0.909B  val_loss 3.2966  ppl    27.02     1130 ms/step    87012 tok/s  elapsed 177.7m
+wnorm   9250  qnorm_max 1.71  knorm_max 1.67  emb 691.45  attn_max 64.18  mlp_max 64.01
+step   9500  tok  0.934B  val_loss 3.2915  ppl    26.88     1129 ms/step    87107 tok/s  elapsed 182.5m
+wnorm   9500  qnorm_max 1.71  knorm_max 1.66  emb 690.72  attn_max 64.03  mlp_max 64.00
+step   9750  tok  0.958B  val_loss 3.2861  ppl    26.74     1128 ms/step    87166 tok/s  elapsed 187.2m
+wnorm   9750  qnorm_max 1.71  knorm_max 1.68  emb 687.76  attn_max 64.02  mlp_max 64.00
+step  10000  tok  0.983B  val_loss 3.2854  ppl    26.72     1127 ms/step    87195 tok/s  elapsed 191.8m
+wnorm  10000  qnorm_max 1.72  knorm_max 1.68  emb 685.73  attn_max 64.05  mlp_max 64.00
+step  10173  tok  1.000B  val_loss 3.2726  ppl    26.38     1139 ms/step    86314 tok/s  elapsed 195.1m
+wnorm  10173  qnorm_max 1.72  knorm_max 1.68  emb 683.13  attn_max 64.04  mlp_max 64.01
+checkpoint qwen3/bp/ckpt_qwen06b_bp_1p0B.pkl at step 10173
+done FINAL 2026-12-16 20:42:12

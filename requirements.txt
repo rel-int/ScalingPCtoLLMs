@@ -1,0 +1,13 @@
+# Tested with Python 3.11 on CUDA 12 (H100).
+jax[cuda12]==0.4.38
+optax==0.2.5
+numpy==2.4.6
+scipy==1.17.1
+matplotlib==3.11.0
+tqdm==4.68.2
+tokenizers==0.22.2        # TinyStories BPE (proxy/) and the Qwen3 tokeniser (qwen3/prepare_data_qwen.py)
+transformers==5.12.1      # Qwen3 tokeniser download
+datasets==5.0.0           # FineWeb-Edu / TinyStories download
+torch==2.12.0             # ImageNet loading only (vit/)
+torchvision==0.27.0
+pillow

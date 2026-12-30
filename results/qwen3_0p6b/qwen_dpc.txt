@@ -1,0 +1,207 @@
+===== launch 2026-12-19 15:17:29 | pid=2227260 | dp=6 bs=192 accum=4 T=512 seed=0 target_steps=10173/25431 =====
+Qwen3-0.6B (596,049,920 params, tie_emb=True, br=0.1890) | grad=live_opt preset=perfect_hybrid measured=analytic wf=14 dp=6 accum=4 micro_bs=8 global_bs=192 T=512
+persistent milestones: 0p5B@step 5086, 1p0B@step 10173
+step      1  tok  0.000B  val_loss 12.1584  ppl 190684.82   631925 ms/step      156 tok/s  elapsed 10.5m  cos 0.999983 (blk 0.999983 b0 0.999972)  gated 0.0000  ratio med 1.2e-03 max 1.2e-03  ticks mean 104 max 104  lmax 1.87  ladder 37.5d  log10C 18.5
+wnorm      1  qnorm_max 1.00  knorm_max 1.00  emb 8.43  attn_max 1.98  mlp_max 3.06
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 100
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 200
+step    250  tok  0.025B  val_loss 4.5876  ppl    98.26    19423 ms/step     5061 tok/s  elapsed 91.1m  gated 0.0000  ratio med 1.1e-03 max 1.4e-03  ticks mean 115 max 136  lmax 1.90  ladder 34.6d  log10C 17.2
+wnorm    250  qnorm_max 1.11  knorm_max 1.11  emb 247.26  attn_max 11.93  mlp_max 13.49
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 300
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 400
+step    500  tok  0.049B  val_loss 4.0453  ppl    57.13    15108 ms/step     6507 tok/s  elapsed 154.1m  cos 0.999995 (blk 0.999985 b0 0.999985)  gated 0.0000  ratio med 1.0e-03 max 1.1e-03  ticks mean 92 max 104  lmax 1.78  ladder 47.0d  log10C 23.5
+wnorm    500  qnorm_max 1.21  knorm_max 1.20  emb 343.38  attn_max 29.74  mlp_max 30.95
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 500
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 600
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 700
+step    750  tok  0.074B  val_loss 3.8624  ppl    47.58    14267 ms/step     6890 tok/s  elapsed 213.5m  gated 0.0000  ratio med 9.8e-04 max 1.0e-03  ticks mean 88 max 96  lmax 1.75  ladder 51.6d  log10C 25.8
+wnorm    750  qnorm_max 1.30  knorm_max 1.28  emb 386.92  attn_max 48.04  mlp_max 44.40
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 800
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 900
+step   1000  tok  0.098B  val_loss 3.7622  ppl    43.04    13746 ms/step     7152 tok/s  elapsed 270.8m  cos 0.999996 (blk 0.999984 b0 0.999984)  gated 0.0000  ratio med 9.0e-04 max 9.6e-04  ticks mean 85 max 92  lmax 1.74  ladder 53.9d  log10C 27.0
+wnorm   1000  qnorm_max 1.35  knorm_max 1.33  emb 416.72  attn_max 57.27  mlp_max 53.97
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 1000
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 1100
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 1200
+step   1250  tok  0.123B  val_loss 3.7020  ppl    40.53    13724 ms/step     7163 tok/s  elapsed 328.0m  gated 0.0000  ratio med 8.3e-04 max 9.1e-04  ticks mean 85 max 92  lmax 1.73  ladder 55.7d  log10C 27.8
+wnorm   1250  qnorm_max 1.39  knorm_max 1.36  emb 444.27  attn_max 64.02  mlp_max 62.61
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 1300
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 1400
+step   1500  tok  0.147B  val_loss 3.6466  ppl    38.34    13706 ms/step     7172 tok/s  elapsed 385.1m  cos 0.999995 (blk 0.999981 b0 0.999982)  gated 0.0000  ratio med 7.6e-04 max 8.5e-04  ticks mean 84 max 92  lmax 1.72  ladder 57.1d  log10C 28.6
+wnorm   1500  qnorm_max 1.41  knorm_max 1.38  emb 470.49  attn_max 64.08  mlp_max 64.00
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 1500
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 1600
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 1700
+step   1750  tok  0.172B  val_loss 3.6207  ppl    37.36    13709 ms/step     7171 tok/s  elapsed 442.2m  gated 0.0000  ratio med 7.4e-04 max 7.8e-04  ticks mean 84 max 92  lmax 1.72  ladder 58.2d  log10C 29.1
+wnorm   1750  qnorm_max 1.44  knorm_max 1.40  emb 495.35  attn_max 64.35  mlp_max 64.00
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 1800
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 1900
+step   2000  tok  0.197B  val_loss 3.5900  ppl    36.23    13709 ms/step     7171 tok/s  elapsed 499.3m  cos 0.999995 (blk 0.999981 b0 0.999982)  gated 0.0000  ratio med 7.0e-04 max 7.5e-04  ticks mean 84 max 92  lmax 1.71  ladder 58.8d  log10C 29.4
+wnorm   2000  qnorm_max 1.47  knorm_max 1.43  emb 516.49  attn_max 64.22  mlp_max 64.00
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 2000
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 2100
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 2200
+step   2250  tok  0.221B  val_loss 3.5733  ppl    35.64    13713 ms/step     7169 tok/s  elapsed 556.5m  gated 0.0000  ratio med 6.7e-04 max 7.4e-04  ticks mean 84 max 88  lmax 1.71  ladder 59.3d  log10C 29.6
+wnorm   2250  qnorm_max 1.48  knorm_max 1.45  emb 539.95  attn_max 64.21  mlp_max 64.00
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 2300
+GATED step 2334: frac=0.0052 ratio_max=inf ticks=424 lmax=1.71 ladder=59.7d
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 2400
+step   2500  tok  0.246B  val_loss 3.5590  ppl    35.13    13777 ms/step     7135 tok/s  elapsed 613.9m  cos 0.999995 (blk 0.999980 b0 0.999981)  gated 0.0000  ratio med nan max inf  ticks mean 86 max 424  lmax 1.71  ladder 59.6d  log10C 29.8
+wnorm   2500  qnorm_max 1.50  knorm_max 1.47  emb 560.13  attn_max 64.04  mlp_max 64.00
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 2500
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 2600
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 2700
+step   2750  tok  0.270B  val_loss 3.5329  ppl    34.22    13719 ms/step     7165 tok/s  elapsed 671.0m  gated 0.0000  ratio med 6.3e-04 max 7.1e-04  ticks mean 84 max 92  lmax 1.71  ladder 60.0d  log10C 30.0
+wnorm   2750  qnorm_max 1.51  knorm_max 1.49  emb 578.33  attn_max 64.17  mlp_max 64.10
+GATED step 2794: frac=0.0104 ratio_max=inf ticks=448 lmax=1.71 ladder=60.4d
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 2800
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 2900
+step   3000  tok  0.295B  val_loss 3.5178  ppl    33.71    13769 ms/step     7140 tok/s  elapsed 728.4m  cos 0.999994 (blk 0.999979 b0 0.999980)  gated 0.0000  ratio med nan max inf  ticks mean 86 max 448  lmax 1.71  ladder 60.3d  log10C 30.2
+wnorm   3000  qnorm_max 1.52  knorm_max 1.50  emb 594.69  attn_max 64.34  mlp_max 64.00
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 3000
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 3100
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 3200
+step   3250  tok  0.319B  val_loss 3.5054  ppl    33.30    13749 ms/step     7150 tok/s  elapsed 785.7m  gated 0.0000  ratio med 6.3e-04 max 7.0e-04  ticks mean 84 max 92  lmax 1.71  ladder 60.6d  log10C 30.3
+wnorm   3250  qnorm_max 1.53  knorm_max 1.51  emb 607.29  attn_max 64.28  mlp_max 64.00
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 3300
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 3400
+step   3500  tok  0.344B  val_loss 3.4892  ppl    32.76    13742 ms/step     7154 tok/s  elapsed 843.0m  cos 0.999994 (blk 0.999978 b0 0.999979)  gated 0.0000  ratio med 6.3e-04 max 7.6e-04  ticks mean 85 max 92  lmax 1.71  ladder 60.7d  log10C 30.4
+wnorm   3500  qnorm_max 1.55  knorm_max 1.52  emb 617.90  attn_max 64.33  mlp_max 64.01
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 3500
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 3600
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 3700
+step   3750  tok  0.369B  val_loss 3.4863  ppl    32.67    13726 ms/step     7162 tok/s  elapsed 900.2m  gated 0.0000  ratio med 6.4e-04 max 7.4e-04  ticks mean 84 max 88  lmax 1.72  ladder 61.0d  log10C 30.5
+wnorm   3750  qnorm_max 1.56  knorm_max 1.54  emb 624.30  attn_max 64.09  mlp_max 64.00
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 3800
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 3900
+step   4000  tok  0.393B  val_loss 3.4684  ppl    32.08    13728 ms/step     7161 tok/s  elapsed 957.4m  cos 0.999994 (blk 0.999978 b0 0.999979)  gated 0.0000  ratio med 6.4e-04 max 7.6e-04  ticks mean 85 max 92  lmax 1.72  ladder 61.1d  log10C 30.6
+wnorm   4000  qnorm_max 1.56  knorm_max 1.56  emb 630.12  attn_max 64.14  mlp_max 64.00
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 4000
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 4100
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 4200
+GATED step 4209: frac=0.0052 ratio_max=inf ticks=460 lmax=1.72 ladder=61.2d
+step   4250  tok  0.418B  val_loss 3.4488  ppl    31.46    13810 ms/step     7118 tok/s  elapsed 1014.9m  gated 0.0000  ratio med nan max inf  ticks mean 86 max 460  lmax 1.72  ladder 61.2d  log10C 30.6
+wnorm   4250  qnorm_max 1.59  knorm_max 1.57  emb 633.60  attn_max 64.24  mlp_max 64.00
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 4300
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 4400
+step   4500  tok  0.442B  val_loss 3.4500  ppl    31.50    13713 ms/step     7169 tok/s  elapsed 1072.0m  cos 0.999993 (blk 0.999978 b0 0.999977)  gated 0.0000  ratio med 6.5e-04 max 7.5e-04  ticks mean 85 max 92  lmax 1.72  ladder 61.2d  log10C 30.6
+wnorm   4500  qnorm_max 1.61  knorm_max 1.58  emb 638.62  attn_max 64.25  mlp_max 64.07
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 4500
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 4600
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 4700
+step   4750  tok  0.467B  val_loss 3.4428  ppl    31.27    13733 ms/step     7158 tok/s  elapsed 1129.3m  gated 0.0000  ratio med 6.6e-04 max 7.5e-04  ticks mean 85 max 92  lmax 1.72  ladder 61.3d  log10C 30.7
+wnorm   4750  qnorm_max 1.64  knorm_max 1.60  emb 645.64  attn_max 64.14  mlp_max 64.00
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 4800
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 4900
+step   5000  tok  0.492B  val_loss 3.4290  ppl    30.85    13742 ms/step     7154 tok/s  elapsed 1186.5m  cos 0.999993 (blk 0.999976 b0 0.999977)  gated 0.0000  ratio med 6.6e-04 max 7.8e-04  ticks mean 85 max 92  lmax 1.72  ladder 61.4d  log10C 30.7
+wnorm   5000  qnorm_max 1.66  knorm_max 1.61  emb 651.74  attn_max 64.04  mlp_max 64.00
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 5000
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_0p5B.pkl at step 5086
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 5086
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 5100
+GATED step 5138: frac=0.0052 ratio_max=inf ticks=496 lmax=1.72 ladder=61.5d
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 5200
+step   5250  tok  0.516B  val_loss 3.4125  ppl    30.34    13867 ms/step     7089 tok/s  elapsed 1244.3m  gated 0.0000  ratio med nan max inf  ticks mean 87 max 496  lmax 1.72  ladder 61.5d  log10C 30.7
+wnorm   5250  qnorm_max 1.69  knorm_max 1.62  emb 659.73  attn_max 64.09  mlp_max 64.01
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 5300
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 5400
+GATED step 5490: frac=0.0052 ratio_max=inf ticks=344 lmax=1.72 ladder=61.4d
+step   5500  tok  0.541B  val_loss 3.4051  ppl    30.12    13802 ms/step     7123 tok/s  elapsed 1301.8m  cos 0.999993 (blk 0.999976 b0 0.999976)  gated 0.0000  ratio med nan max inf  ticks mean 86 max 344  lmax 1.72  ladder 61.5d  log10C 30.7
+wnorm   5500  qnorm_max 1.71  knorm_max 1.64  emb 667.51  attn_max 64.11  mlp_max 64.00
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 5500
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 5600
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 5700
+step   5750  tok  0.565B  val_loss 3.4014  ppl    30.01    13759 ms/step     7145 tok/s  elapsed 1359.1m  gated 0.0000  ratio med 7.2e-04 max 8.8e-04  ticks mean 86 max 104  lmax 1.72  ladder 61.5d  log10C 30.8
+wnorm   5750  qnorm_max 1.73  knorm_max 1.65  emb 675.84  attn_max 64.06  mlp_max 64.00
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 5800
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 5900
+step   6000  tok  0.590B  val_loss 3.3929  ppl    29.75    13752 ms/step     7148 tok/s  elapsed 1416.4m  cos 0.999993 (blk 0.999975 b0 0.999975)  gated 0.0000  ratio med 7.4e-04 max 8.6e-04  ticks mean 86 max 96  lmax 1.73  ladder 61.6d  log10C 30.8
+wnorm   6000  qnorm_max 1.75  knorm_max 1.66  emb 679.54  attn_max 64.08  mlp_max 64.01
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 6000
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 6100
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 6200
+GATED step 6239: frac=0.0052 ratio_max=inf ticks=496 lmax=1.74 ladder=61.7d
+step   6250  tok  0.614B  val_loss 3.3831  ppl    29.46    13858 ms/step     7094 tok/s  elapsed 1474.2m  gated 0.0000  ratio med nan max inf  ticks mean 88 max 496  lmax 1.73  ladder 61.6d  log10C 30.8
+wnorm   6250  qnorm_max 1.77  knorm_max 1.67  emb 683.58  attn_max 64.13  mlp_max 64.00
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 6300
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 6400
+step   6500  tok  0.639B  val_loss 3.3850  ppl    29.52    13773 ms/step     7138 tok/s  elapsed 1531.6m  cos 0.999993 (blk 0.999975 b0 0.999976)  gated 0.0000  ratio med 7.6e-04 max 9.1e-04  ticks mean 86 max 96  lmax 1.73  ladder 61.6d  log10C 30.8
+wnorm   6500  qnorm_max 1.80  knorm_max 1.69  emb 684.79  attn_max 64.10  mlp_max 64.00
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 6500
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 6600
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 6700
+step   6750  tok  0.664B  val_loss 3.3674  ppl    29.00    13823 ms/step     7112 tok/s  elapsed 1589.1m  gated 0.0000  ratio med 7.0e-04 max 8.5e-04  ticks mean 87 max 100  lmax 1.73  ladder 61.6d  log10C 30.8
+wnorm   6750  qnorm_max 1.81  knorm_max 1.70  emb 683.52  attn_max 64.04  mlp_max 64.02
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 6800
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 6900
+step   7000  tok  0.688B  val_loss 3.3570  ppl    28.70    13827 ms/step     7109 tok/s  elapsed 1646.8m  cos 0.999993 (blk 0.999973 b0 0.999972)  gated 0.0000  ratio med 6.7e-04 max 8.3e-04  ticks mean 87 max 104  lmax 1.73  ladder 61.7d  log10C 30.8
+wnorm   7000  qnorm_max 1.83  knorm_max 1.71  emb 682.58  attn_max 64.08  mlp_max 64.00
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 7000
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 7100
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 7200
+step   7250  tok  0.713B  val_loss 3.3582  ppl    28.74    13830 ms/step     7108 tok/s  elapsed 1704.4m  gated 0.0000  ratio med 7.6e-04 max 1.2e-03  ticks mean 87 max 100  lmax 1.73  ladder 61.7d  log10C 30.8
+wnorm   7250  qnorm_max 1.85  knorm_max 1.72  emb 680.73  attn_max 64.04  mlp_max 64.04
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 7300
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 7400
+step   7500  tok  0.737B  val_loss 3.3412  ppl    28.25    13881 ms/step     7082 tok/s  elapsed 1762.2m  cos 0.999992 (blk 0.999972 b0 0.999972)  gated 0.0000  ratio med 7.9e-04 max 9.6e-04  ticks mean 88 max 96  lmax 1.73  ladder 61.7d  log10C 30.9
+wnorm   7500  qnorm_max 1.87  knorm_max 1.73  emb 677.46  attn_max 64.02  mlp_max 64.00
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 7500
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 7600
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 7700
+step   7750  tok  0.762B  val_loss 3.3383  ppl    28.17    13874 ms/step     7086 tok/s  elapsed 1820.0m  gated 0.0000  ratio med 7.2e-04 max 9.2e-04  ticks mean 88 max 100  lmax 1.73  ladder 61.7d  log10C 30.9
+wnorm   7750  qnorm_max 1.89  knorm_max 1.74  emb 677.19  attn_max 64.02  mlp_max 64.00
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 7800
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 7900
+step   8000  tok  0.786B  val_loss 3.3199  ppl    27.66    13888 ms/step     7079 tok/s  elapsed 1877.9m  cos 0.999993 (blk 0.999973 b0 0.999973)  gated 0.0000  ratio med 6.8e-04 max 1.7e-03  ticks mean 88 max 100  lmax 1.73  ladder 61.7d  log10C 30.9
+wnorm   8000  qnorm_max 1.90  knorm_max 1.76  emb 681.20  attn_max 64.17  mlp_max 64.00
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 8000
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 8100
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 8200
+GATED step 8225: frac=0.0052 ratio_max=1.84e+07 ticks=292 lmax=1.73 ladder=61.7d
+step   8250  tok  0.811B  val_loss 3.3223  ppl    27.72    13948 ms/step     7048 tok/s  elapsed 1936.0m  gated 0.0000  ratio med 6.8e-04 max 1.8e+07  ticks mean 89 max 292  lmax 1.73  ladder 61.7d  log10C 30.9
+wnorm   8250  qnorm_max 1.92  knorm_max 1.76  emb 685.79  attn_max 64.05  mlp_max 64.00
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 8300
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 8400
+GATED step 8455: frac=0.0052 ratio_max=1.26e+07 ticks=196 lmax=1.73 ladder=61.7d
+step   8500  tok  0.836B  val_loss 3.3174  ppl    27.59    14000 ms/step     7022 tok/s  elapsed 1994.3m  cos 0.999992 (blk 0.999972 b0 0.999970)  gated 0.0000  ratio med 6.7e-04 max 1.3e+07  ticks mean 90 max 196  lmax 1.73  ladder 61.7d  log10C 30.9
+wnorm   8500  qnorm_max 1.94  knorm_max 1.77  emb 692.68  attn_max 64.05  mlp_max 64.00
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 8500
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 8600
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 8700
+GATED step 8710: frac=0.0052 ratio_max=1.36e+07 ticks=500 lmax=1.74 ladder=61.8d
+step   8750  tok  0.860B  val_loss 3.3214  ppl    27.70    14072 ms/step     6986 tok/s  elapsed 2053.0m  gated 0.0000  ratio med 6.8e-04 max 1.4e+07  ticks mean 91 max 500  lmax 1.73  ladder 61.7d  log10C 30.9
+wnorm   8750  qnorm_max 1.95  knorm_max 1.79  emb 700.22  attn_max 64.06  mlp_max 64.00
+GATED step 8764: frac=0.0052 ratio_max=1.62e+07 ticks=460 lmax=1.73 ladder=61.7d
+GATED step 8765: frac=0.0052 ratio_max=inf ticks=328 lmax=1.74 ladder=61.7d
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 8800
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 8900
+step   9000  tok  0.885B  val_loss 3.3034  ppl    27.20    14158 ms/step     6943 tok/s  elapsed 2112.0m  cos 0.999992 (blk 0.999973 b0 0.999974)  gated 0.0000  ratio med nan max inf  ticks mean 92 max 460  lmax 1.73  ladder 61.8d  log10C 30.9
+wnorm   9000  qnorm_max 1.96  knorm_max 1.79  emb 705.19  attn_max 64.08  mlp_max 64.00
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 9000
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 9100
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 9200
+step   9250  tok  0.909B  val_loss 3.3104  ppl    27.40    14078 ms/step     6983 tok/s  elapsed 2170.6m  gated 0.0000  ratio med 8.2e-04 max 1.0e-03  ticks mean 90 max 108  lmax 1.73  ladder 61.8d  log10C 30.9
+wnorm   9250  qnorm_max 1.97  knorm_max 1.80  emb 711.77  attn_max 64.14  mlp_max 64.00
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 9300
+GATED step 9331: frac=0.0052 ratio_max=inf ticks=324 lmax=1.73 ladder=61.8d
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 9400
+step   9500  tok  0.934B  val_loss 3.2927  ppl    26.92    14171 ms/step     6937 tok/s  elapsed 2229.7m  cos 0.999992 (blk 0.999971 b0 0.999975)  gated 0.0000  ratio med nan max inf  ticks mean 90 max 324  lmax 1.73  ladder 61.8d  log10C 30.9
+wnorm   9500  qnorm_max 1.99  knorm_max 1.80  emb 716.45  attn_max 64.26  mlp_max 64.00
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 9500
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 9600
+GATED step 9697: frac=0.0052 ratio_max=1.93e+07 ticks=248 lmax=1.75 ladder=61.8d
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 9700
+step   9750  tok  0.958B  val_loss 3.2810  ppl    26.60    14205 ms/step     6920 tok/s  elapsed 2288.9m  gated 0.0000  ratio med 7.1e-04 max 1.9e+07  ticks mean 90 max 248  lmax 1.73  ladder 61.8d  log10C 30.9
+wnorm   9750  qnorm_max 2.00  knorm_max 1.81  emb 719.60  attn_max 64.19  mlp_max 64.00
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 9800
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 9900
+step  10000  tok  0.983B  val_loss 3.2841  ppl    26.69    14212 ms/step     6917 tok/s  elapsed 2348.1m  cos 0.999993 (blk 0.999972 b0 0.999974)  gated 0.0000  ratio med 7.9e-04 max 1.8e-02  ticks mean 90 max 108  lmax 1.73  ladder 61.8d  log10C 30.9
+wnorm  10000  qnorm_max 2.02  knorm_max 1.82  emb 723.93  attn_max 64.12  mlp_max 64.00
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 10000
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 10100
+step  10173  tok  1.000B  val_loss 3.2844  ppl    26.69    14275 ms/step     6887 tok/s  elapsed 2389.2m  cos 0.999992 (blk 0.999972 b0 0.999975)  gated 0.0000  ratio med 7.4e-04 max 9.3e-04  ticks mean 89 max 108  lmax 1.73  ladder 61.8d  log10C 30.9
+wnorm  10173  qnorm_max 2.03  knorm_max 1.83  emb 724.88  attn_max 64.18  mlp_max 64.00
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_1p0B.pkl at step 10173
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 10173
+checkpoint qwen3/dpc/ckpt_qwen06b_dpc_last.pkl at step 10173
+done FINAL 2026-12-21 07:07:12

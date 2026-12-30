@@ -1,0 +1,30 @@
+===== launch 2026-12-23 00:30:41 | pid=1910437 | dp=1 bs=192 accum=24 T=512 seed=123 target_steps=2543/25431 =====
+Qwen3-0.6B (596,049,920 params, tie_emb=True, br=1.0000) | grad=bp attn_bf16=True dp=1 accum=24 micro_bs=8 global_bs=192 T=512
+step      1  tok  0.000B  val_loss 12.1287  ppl 185111.94    51245 ms/step     1918 tok/s  elapsed 0.9m
+wnorm      1  qnorm_max 1.00  knorm_max 1.00  emb 8.43  attn_max 1.98  mlp_max 3.06
+step    250  tok  0.025B  val_loss 4.5823  ppl    97.74     2997 ms/step    32796 tok/s  elapsed 13.3m
+wnorm    250  qnorm_max 1.11  knorm_max 1.11  emb 246.67  attn_max 12.12  mlp_max 13.86
+step    500  tok  0.049B  val_loss 4.0437  ppl    57.04     2971 ms/step    33085 tok/s  elapsed 25.7m
+wnorm    500  qnorm_max 1.21  knorm_max 1.20  emb 343.20  attn_max 26.50  mlp_max 29.84
+step    750  tok  0.074B  val_loss 3.8590  ppl    47.42     2971 ms/step    33084 tok/s  elapsed 38.1m
+wnorm    750  qnorm_max 1.27  knorm_max 1.27  emb 387.47  attn_max 45.00  mlp_max 43.44
+step   1000  tok  0.098B  val_loss 3.7730  ppl    43.51     2970 ms/step    33095 tok/s  elapsed 50.4m
+wnorm   1000  qnorm_max 1.31  knorm_max 1.31  emb 420.48  attn_max 58.80  mlp_max 50.88
+params checkpoint qwen3/cap_ablation/ckpt_cap8_nores_step1017.pkl at step 1017
+step   1250  tok  0.123B  val_loss 3.7032  ppl    40.58     2978 ms/step    33009 tok/s  elapsed 62.8m
+wnorm   1250  qnorm_max 1.34  knorm_max 1.34  emb 448.38  attn_max 64.01  mlp_max 57.38
+step   1500  tok  0.147B  val_loss 3.6505  ppl    38.49     2969 ms/step    33106 tok/s  elapsed 75.2m
+wnorm   1500  qnorm_max 1.38  knorm_max 1.37  emb 473.19  attn_max 64.12  mlp_max 64.00
+step   1750  tok  0.172B  val_loss 3.6097  ppl    36.95     2969 ms/step    33108 tok/s  elapsed 87.6m
+wnorm   1750  qnorm_max 1.41  knorm_max 1.40  emb 499.59  attn_max 64.07  mlp_max 64.00
+step   2000  tok  0.197B  val_loss 3.5846  ppl    36.04     2969 ms/step    33112 tok/s  elapsed 100.0m
+wnorm   2000  qnorm_max 1.44  knorm_max 1.42  emb 525.13  attn_max 64.29  mlp_max 64.18
+step   2250  tok  0.221B  val_loss 3.5562  ppl    35.03     2969 ms/step    33109 tok/s  elapsed 112.3m
+wnorm   2250  qnorm_max 1.46  knorm_max 1.45  emb 549.31  attn_max 64.19  mlp_max 64.00
+step   2500  tok  0.246B  val_loss 3.5427  ppl    34.56     2969 ms/step    33112 tok/s  elapsed 124.7m
+wnorm   2500  qnorm_max 1.48  knorm_max 1.46  emb 571.09  attn_max 64.14  mlp_max 64.00
+step   2543  tok  0.250B  val_loss 3.5426  ppl    34.56     3105 ms/step    31659 tok/s  elapsed 126.9m
+wnorm   2543  qnorm_max 1.48  knorm_max 1.46  emb 573.09  attn_max 64.04  mlp_max 64.05
+params checkpoint qwen3/cap_ablation/ckpt_cap8_nores_step2543.pkl at step 2543
+checkpoint qwen3/cap_ablation/ckpt_cap8_nores.pkl at step 2543
+done FINAL 2026-12-23 02:37:55

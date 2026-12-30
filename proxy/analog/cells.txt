@@ -1,0 +1,273 @@
+tg_ref_r0|--ptq 1 --form tg --seed 100 --init_seed 100
+pat_ref_r0|--ptq 1 --trainer pat --seed 100 --init_seed 100
+lv_ref_s0|--ptq 1 --form lv --seed 0
+ref_bp_s0|--trainer bp --seed 0
+tg_ref_r1|--ptq 1 --form tg --seed 101 --init_seed 101
+pat_ref_r1|--ptq 1 --trainer pat --seed 101 --init_seed 101
+lv_ref_s1|--ptq 1 --form lv --seed 1
+ref_bp_s1|--trainer bp --seed 1
+tg_ref_r2|--ptq 1 --form tg --seed 102 --init_seed 102
+pat_ref_r2|--ptq 1 --trainer pat --seed 102 --init_seed 102
+lv_ref_s2|--ptq 1 --form lv --seed 2
+ref_bp_s2|--trainer bp --seed 2
+tg_M_gauss0.1_r0|--mismatch 0.1 --form tg --seed 100 --init_seed 100
+pat_M_gauss0.1_r0|--mismatch 0.1 --trainer pat --seed 100 --init_seed 100
+lv_M_gauss0.1_s0|--mismatch 0.1 --form lv --seed 0
+M_gauss0.1_bp_s0|--mismatch 0.1 --trainer bp --seed 0
+tg_M_gauss0.1_r1|--mismatch 0.1 --form tg --seed 101 --init_seed 101
+pat_M_gauss0.1_r1|--mismatch 0.1 --trainer pat --seed 101 --init_seed 101
+lv_M_gauss0.1_s1|--mismatch 0.1 --form lv --seed 1
+M_gauss0.1_bp_s1|--mismatch 0.1 --trainer bp --seed 1
+tg_M_gauss0.1_r2|--mismatch 0.1 --form tg --seed 102 --init_seed 102
+pat_M_gauss0.1_r2|--mismatch 0.1 --trainer pat --seed 102 --init_seed 102
+lv_M_gauss0.1_s2|--mismatch 0.1 --form lv --seed 2
+M_gauss0.1_bp_s2|--mismatch 0.1 --trainer bp --seed 2
+tg_M_gauss0.2_r0|--mismatch 0.2 --form tg --seed 100 --init_seed 100
+pat_M_gauss0.2_r0|--mismatch 0.2 --trainer pat --seed 100 --init_seed 100
+lv_M_gauss0.2_s0|--mismatch 0.2 --form lv --seed 0
+M_gauss0.2_bp_s0|--mismatch 0.2 --trainer bp --seed 0
+tg_M_gauss0.2_r1|--mismatch 0.2 --form tg --seed 101 --init_seed 101
+pat_M_gauss0.2_r1|--mismatch 0.2 --trainer pat --seed 101 --init_seed 101
+lv_M_gauss0.2_s1|--mismatch 0.2 --form lv --seed 1
+M_gauss0.2_bp_s1|--mismatch 0.2 --trainer bp --seed 1
+tg_M_gauss0.2_r2|--mismatch 0.2 --form tg --seed 102 --init_seed 102
+pat_M_gauss0.2_r2|--mismatch 0.2 --trainer pat --seed 102 --init_seed 102
+lv_M_gauss0.2_s2|--mismatch 0.2 --form lv --seed 2
+M_gauss0.2_bp_s2|--mismatch 0.2 --trainer bp --seed 2
+tg_M_gauss0.3_r0|--mismatch 0.3 --form tg --seed 100 --init_seed 100
+pat_M_gauss0.3_r0|--mismatch 0.3 --trainer pat --seed 100 --init_seed 100
+lv_M_gauss0.3_s0|--mismatch 0.3 --form lv --seed 0
+M_gauss0.3_bp_s0|--mismatch 0.3 --trainer bp --seed 0
+tg_M_gauss0.3_r1|--mismatch 0.3 --form tg --seed 101 --init_seed 101
+pat_M_gauss0.3_r1|--mismatch 0.3 --trainer pat --seed 101 --init_seed 101
+lv_M_gauss0.3_s1|--mismatch 0.3 --form lv --seed 1
+M_gauss0.3_bp_s1|--mismatch 0.3 --trainer bp --seed 1
+tg_M_gauss0.3_r2|--mismatch 0.3 --form tg --seed 102 --init_seed 102
+pat_M_gauss0.3_r2|--mismatch 0.3 --trainer pat --seed 102 --init_seed 102
+lv_M_gauss0.3_s2|--mismatch 0.3 --form lv --seed 2
+M_gauss0.3_bp_s2|--mismatch 0.3 --trainer bp --seed 2
+tg_M_gauss0.5_r0|--mismatch 0.5 --form tg --seed 100 --init_seed 100
+pat_M_gauss0.5_r0|--mismatch 0.5 --trainer pat --seed 100 --init_seed 100
+lv_M_gauss0.5_s0|--mismatch 0.5 --form lv --seed 0
+M_gauss0.5_bp_s0|--mismatch 0.5 --trainer bp --seed 0
+tg_M_gauss0.5_r1|--mismatch 0.5 --form tg --seed 101 --init_seed 101
+pat_M_gauss0.5_r1|--mismatch 0.5 --trainer pat --seed 101 --init_seed 101
+lv_M_gauss0.5_s1|--mismatch 0.5 --form lv --seed 1
+M_gauss0.5_bp_s1|--mismatch 0.5 --trainer bp --seed 1
+tg_M_gauss0.5_r2|--mismatch 0.5 --form tg --seed 102 --init_seed 102
+pat_M_gauss0.5_r2|--mismatch 0.5 --trainer pat --seed 102 --init_seed 102
+lv_M_gauss0.5_s2|--mismatch 0.5 --form lv --seed 2
+M_gauss0.5_bp_s2|--mismatch 0.5 --trainer bp --seed 2
+tg_Br_m0.1_r0|--branches 1 --mismatch 0.1 --form tg --seed 100 --init_seed 100
+pat_Br_m0.1_r0|--branches 1 --mismatch 0.1 --trainer pat --seed 100 --init_seed 100
+lv_Br_m0.1_s0|--branches 1 --mismatch 0.1 --form lv --seed 0
+Br_m0.1_bp_s0|--branches 1 --mismatch 0.1 --trainer bp --seed 0
+tg_Br_m0.1_r1|--branches 1 --mismatch 0.1 --form tg --seed 101 --init_seed 101
+pat_Br_m0.1_r1|--branches 1 --mismatch 0.1 --trainer pat --seed 101 --init_seed 101
+lv_Br_m0.1_s1|--branches 1 --mismatch 0.1 --form lv --seed 1
+Br_m0.1_bp_s1|--branches 1 --mismatch 0.1 --trainer bp --seed 1
+tg_Br_m0.1_r2|--branches 1 --mismatch 0.1 --form tg --seed 102 --init_seed 102
+pat_Br_m0.1_r2|--branches 1 --mismatch 0.1 --trainer pat --seed 102 --init_seed 102
+lv_Br_m0.1_s2|--branches 1 --mismatch 0.1 --form lv --seed 2
+Br_m0.1_bp_s2|--branches 1 --mismatch 0.1 --trainer bp --seed 2
+tg_Br_m0.3_r0|--branches 1 --mismatch 0.3 --form tg --seed 100 --init_seed 100
+pat_Br_m0.3_r0|--branches 1 --mismatch 0.3 --trainer pat --seed 100 --init_seed 100
+lv_Br_m0.3_s0|--branches 1 --mismatch 0.3 --form lv --seed 0
+Br_m0.3_bp_s0|--branches 1 --mismatch 0.3 --trainer bp --seed 0
+tg_Br_m0.3_r1|--branches 1 --mismatch 0.3 --form tg --seed 101 --init_seed 101
+pat_Br_m0.3_r1|--branches 1 --mismatch 0.3 --trainer pat --seed 101 --init_seed 101
+lv_Br_m0.3_s1|--branches 1 --mismatch 0.3 --form lv --seed 1
+Br_m0.3_bp_s1|--branches 1 --mismatch 0.3 --trainer bp --seed 1
+tg_Br_m0.3_r2|--branches 1 --mismatch 0.3 --form tg --seed 102 --init_seed 102
+pat_Br_m0.3_r2|--branches 1 --mismatch 0.3 --trainer pat --seed 102 --init_seed 102
+lv_Br_m0.3_s2|--branches 1 --mismatch 0.3 --form lv --seed 2
+Br_m0.3_bp_s2|--branches 1 --mismatch 0.3 --trainer bp --seed 2
+tg_S_q0.99_r0|--sat_q 0.99 --form tg --seed 100 --init_seed 100
+pat_S_q0.99_r0|--sat_q 0.99 --trainer pat --seed 100 --init_seed 100
+lv_S_q0.99_s0|--sat_q 0.99 --form lv --seed 0
+S_q0.99_bp_s0|--sat_q 0.99 --trainer bp --seed 0
+tg_S_q0.99_r1|--sat_q 0.99 --form tg --seed 101 --init_seed 101
+pat_S_q0.99_r1|--sat_q 0.99 --trainer pat --seed 101 --init_seed 101
+lv_S_q0.99_s1|--sat_q 0.99 --form lv --seed 1
+S_q0.99_bp_s1|--sat_q 0.99 --trainer bp --seed 1
+tg_S_q0.99_r2|--sat_q 0.99 --form tg --seed 102 --init_seed 102
+pat_S_q0.99_r2|--sat_q 0.99 --trainer pat --seed 102 --init_seed 102
+lv_S_q0.99_s2|--sat_q 0.99 --form lv --seed 2
+S_q0.99_bp_s2|--sat_q 0.99 --trainer bp --seed 2
+tg_S_q0.90_r0|--sat_q 0.90 --form tg --seed 100 --init_seed 100
+pat_S_q0.90_r0|--sat_q 0.90 --trainer pat --seed 100 --init_seed 100
+lv_S_q0.90_s0|--sat_q 0.90 --form lv --seed 0
+S_q0.90_bp_s0|--sat_q 0.90 --trainer bp --seed 0
+tg_S_q0.90_r1|--sat_q 0.90 --form tg --seed 101 --init_seed 101
+pat_S_q0.90_r1|--sat_q 0.90 --trainer pat --seed 101 --init_seed 101
+lv_S_q0.90_s1|--sat_q 0.90 --form lv --seed 1
+S_q0.90_bp_s1|--sat_q 0.90 --trainer bp --seed 1
+tg_S_q0.90_r2|--sat_q 0.90 --form tg --seed 102 --init_seed 102
+pat_S_q0.90_r2|--sat_q 0.90 --trainer pat --seed 102 --init_seed 102
+lv_S_q0.90_s2|--sat_q 0.90 --form lv --seed 2
+S_q0.90_bp_s2|--sat_q 0.90 --trainer bp --seed 2
+tg_S_q0.74_r0|--sat_q 0.74 --form tg --seed 100 --init_seed 100
+pat_S_q0.74_r0|--sat_q 0.74 --trainer pat --seed 100 --init_seed 100
+lv_S_q0.74_s0|--sat_q 0.74 --form lv --seed 0
+S_q0.74_bp_s0|--sat_q 0.74 --trainer bp --seed 0
+tg_S_q0.74_r1|--sat_q 0.74 --form tg --seed 101 --init_seed 101
+pat_S_q0.74_r1|--sat_q 0.74 --trainer pat --seed 101 --init_seed 101
+lv_S_q0.74_s1|--sat_q 0.74 --form lv --seed 1
+S_q0.74_bp_s1|--sat_q 0.74 --trainer bp --seed 1
+tg_S_q0.74_r2|--sat_q 0.74 --form tg --seed 102 --init_seed 102
+pat_S_q0.74_r2|--sat_q 0.74 --trainer pat --seed 102 --init_seed 102
+lv_S_q0.74_s2|--sat_q 0.74 --form lv --seed 2
+S_q0.74_bp_s2|--sat_q 0.74 --trainer bp --seed 2
+tg_Q_w2_r0|--wq_bits 2 --form tg --seed 100 --init_seed 100
+pat_Q_w2_r0|--wq_bits 2 --trainer pat --seed 100 --init_seed 100
+lv_Q_w2_s0|--wq_bits 2 --form lv --seed 0
+tg_Q_w2_r1|--wq_bits 2 --form tg --seed 101 --init_seed 101
+pat_Q_w2_r1|--wq_bits 2 --trainer pat --seed 101 --init_seed 101
+lv_Q_w2_s1|--wq_bits 2 --form lv --seed 1
+tg_Q_w2_r2|--wq_bits 2 --form tg --seed 102 --init_seed 102
+pat_Q_w2_r2|--wq_bits 2 --trainer pat --seed 102 --init_seed 102
+lv_Q_w2_s2|--wq_bits 2 --form lv --seed 2
+tg_Q_w3_r0|--wq_bits 3 --form tg --seed 100 --init_seed 100
+pat_Q_w3_r0|--wq_bits 3 --trainer pat --seed 100 --init_seed 100
+lv_Q_w3_s0|--wq_bits 3 --form lv --seed 0
+tg_Q_w3_r1|--wq_bits 3 --form tg --seed 101 --init_seed 101
+pat_Q_w3_r1|--wq_bits 3 --trainer pat --seed 101 --init_seed 101
+lv_Q_w3_s1|--wq_bits 3 --form lv --seed 1
+tg_Q_w3_r2|--wq_bits 3 --form tg --seed 102 --init_seed 102
+pat_Q_w3_r2|--wq_bits 3 --trainer pat --seed 102 --init_seed 102
+lv_Q_w3_s2|--wq_bits 3 --form lv --seed 2
+tg_Q_w4_r0|--wq_bits 4 --form tg --seed 100 --init_seed 100
+pat_Q_w4_r0|--wq_bits 4 --trainer pat --seed 100 --init_seed 100
+lv_Q_w4_s0|--wq_bits 4 --form lv --seed 0
+tg_Q_w4_r1|--wq_bits 4 --form tg --seed 101 --init_seed 101
+pat_Q_w4_r1|--wq_bits 4 --trainer pat --seed 101 --init_seed 101
+lv_Q_w4_s1|--wq_bits 4 --form lv --seed 1
+tg_Q_w4_r2|--wq_bits 4 --form tg --seed 102 --init_seed 102
+pat_Q_w4_r2|--wq_bits 4 --trainer pat --seed 102 --init_seed 102
+lv_Q_w4_s2|--wq_bits 4 --form lv --seed 2
+tg_Q_w8_r0|--wq_bits 8 --form tg --seed 100 --init_seed 100
+pat_Q_w8_r0|--wq_bits 8 --trainer pat --seed 100 --init_seed 100
+lv_Q_w8_s0|--wq_bits 8 --form lv --seed 0
+tg_Q_w8_r1|--wq_bits 8 --form tg --seed 101 --init_seed 101
+pat_Q_w8_r1|--wq_bits 8 --trainer pat --seed 101 --init_seed 101
+lv_Q_w8_s1|--wq_bits 8 --form lv --seed 1
+tg_Q_w8_r2|--wq_bits 8 --form tg --seed 102 --init_seed 102
+pat_Q_w8_r2|--wq_bits 8 --trainer pat --seed 102 --init_seed 102
+lv_Q_w8_s2|--wq_bits 8 --form lv --seed 2
+tg_Q_w16_r0|--wq_bits 16 --form tg --seed 100 --init_seed 100
+pat_Q_w16_r0|--wq_bits 16 --trainer pat --seed 100 --init_seed 100
+lv_Q_w16_s0|--wq_bits 16 --form lv --seed 0
+tg_Q_w16_r1|--wq_bits 16 --form tg --seed 101 --init_seed 101
+pat_Q_w16_r1|--wq_bits 16 --trainer pat --seed 101 --init_seed 101
+lv_Q_w16_s1|--wq_bits 16 --form lv --seed 1
+tg_Q_w16_r2|--wq_bits 16 --form tg --seed 102 --init_seed 102
+pat_Q_w16_r2|--wq_bits 16 --trainer pat --seed 102 --init_seed 102
+lv_Q_w16_s2|--wq_bits 16 --form lv --seed 2
+tg_C_q0.90_w3_m0.3_r0|--sat_q 0.90 --wq_bits 3 --mismatch 0.3 --form tg --seed 100 --init_seed 100
+pat_C_q0.90_w3_m0.3_r0|--sat_q 0.90 --wq_bits 3 --mismatch 0.3 --trainer pat --seed 100 --init_seed 100
+lv_C_q0.90_w3_m0.3_s0|--sat_q 0.90 --wq_bits 3 --mismatch 0.3 --form lv --seed 0
+C_q0.90_w3_m0.3_bp_s0|--sat_q 0.90 --wq_bits 3 --mismatch 0.3 --trainer bp --seed 0
+tg_C_q0.90_w3_m0.3_r1|--sat_q 0.90 --wq_bits 3 --mismatch 0.3 --form tg --seed 101 --init_seed 101
+pat_C_q0.90_w3_m0.3_r1|--sat_q 0.90 --wq_bits 3 --mismatch 0.3 --trainer pat --seed 101 --init_seed 101
+lv_C_q0.90_w3_m0.3_s1|--sat_q 0.90 --wq_bits 3 --mismatch 0.3 --form lv --seed 1
+C_q0.90_w3_m0.3_bp_s1|--sat_q 0.90 --wq_bits 3 --mismatch 0.3 --trainer bp --seed 1
+tg_C_q0.90_w3_m0.3_r2|--sat_q 0.90 --wq_bits 3 --mismatch 0.3 --form tg --seed 102 --init_seed 102
+pat_C_q0.90_w3_m0.3_r2|--sat_q 0.90 --wq_bits 3 --mismatch 0.3 --trainer pat --seed 102 --init_seed 102
+lv_C_q0.90_w3_m0.3_s2|--sat_q 0.90 --wq_bits 3 --mismatch 0.3 --form lv --seed 2
+C_q0.90_w3_m0.3_bp_s2|--sat_q 0.90 --wq_bits 3 --mismatch 0.3 --trainer bp --seed 2
+tg_C_q0.90_w3_m0.5_r0|--sat_q 0.90 --wq_bits 3 --mismatch 0.5 --form tg --seed 100 --init_seed 100
+pat_C_q0.90_w3_m0.5_r0|--sat_q 0.90 --wq_bits 3 --mismatch 0.5 --trainer pat --seed 100 --init_seed 100
+lv_C_q0.90_w3_m0.5_s0|--sat_q 0.90 --wq_bits 3 --mismatch 0.5 --form lv --seed 0
+C_q0.90_w3_m0.5_bp_s0|--sat_q 0.90 --wq_bits 3 --mismatch 0.5 --trainer bp --seed 0
+tg_C_q0.90_w3_m0.5_r1|--sat_q 0.90 --wq_bits 3 --mismatch 0.5 --form tg --seed 101 --init_seed 101
+pat_C_q0.90_w3_m0.5_r1|--sat_q 0.90 --wq_bits 3 --mismatch 0.5 --trainer pat --seed 101 --init_seed 101
+lv_C_q0.90_w3_m0.5_s1|--sat_q 0.90 --wq_bits 3 --mismatch 0.5 --form lv --seed 1
+C_q0.90_w3_m0.5_bp_s1|--sat_q 0.90 --wq_bits 3 --mismatch 0.5 --trainer bp --seed 1
+tg_C_q0.90_w3_m0.5_r2|--sat_q 0.90 --wq_bits 3 --mismatch 0.5 --form tg --seed 102 --init_seed 102
+pat_C_q0.90_w3_m0.5_r2|--sat_q 0.90 --wq_bits 3 --mismatch 0.5 --trainer pat --seed 102 --init_seed 102
+lv_C_q0.90_w3_m0.5_s2|--sat_q 0.90 --wq_bits 3 --mismatch 0.5 --form lv --seed 2
+C_q0.90_w3_m0.5_bp_s2|--sat_q 0.90 --wq_bits 3 --mismatch 0.5 --trainer bp --seed 2
+tg_C_q0.90_w4_m0.3_r0|--sat_q 0.90 --wq_bits 4 --mismatch 0.3 --form tg --seed 100 --init_seed 100
+pat_C_q0.90_w4_m0.3_r0|--sat_q 0.90 --wq_bits 4 --mismatch 0.3 --trainer pat --seed 100 --init_seed 100
+lv_C_q0.90_w4_m0.3_s0|--sat_q 0.90 --wq_bits 4 --mismatch 0.3 --form lv --seed 0
+C_q0.90_w4_m0.3_bp_s0|--sat_q 0.90 --wq_bits 4 --mismatch 0.3 --trainer bp --seed 0
+tg_C_q0.90_w4_m0.3_r1|--sat_q 0.90 --wq_bits 4 --mismatch 0.3 --form tg --seed 101 --init_seed 101
+pat_C_q0.90_w4_m0.3_r1|--sat_q 0.90 --wq_bits 4 --mismatch 0.3 --trainer pat --seed 101 --init_seed 101
+lv_C_q0.90_w4_m0.3_s1|--sat_q 0.90 --wq_bits 4 --mismatch 0.3 --form lv --seed 1
+C_q0.90_w4_m0.3_bp_s1|--sat_q 0.90 --wq_bits 4 --mismatch 0.3 --trainer bp --seed 1
+tg_C_q0.90_w4_m0.3_r2|--sat_q 0.90 --wq_bits 4 --mismatch 0.3 --form tg --seed 102 --init_seed 102
+pat_C_q0.90_w4_m0.3_r2|--sat_q 0.90 --wq_bits 4 --mismatch 0.3 --trainer pat --seed 102 --init_seed 102
+lv_C_q0.90_w4_m0.3_s2|--sat_q 0.90 --wq_bits 4 --mismatch 0.3 --form lv --seed 2
+C_q0.90_w4_m0.3_bp_s2|--sat_q 0.90 --wq_bits 4 --mismatch 0.3 --trainer bp --seed 2
+tg_C_q0.90_w4_m0.5_r0|--sat_q 0.90 --wq_bits 4 --mismatch 0.5 --form tg --seed 100 --init_seed 100
+pat_C_q0.90_w4_m0.5_r0|--sat_q 0.90 --wq_bits 4 --mismatch 0.5 --trainer pat --seed 100 --init_seed 100
+lv_C_q0.90_w4_m0.5_s0|--sat_q 0.90 --wq_bits 4 --mismatch 0.5 --form lv --seed 0
+C_q0.90_w4_m0.5_bp_s0|--sat_q 0.90 --wq_bits 4 --mismatch 0.5 --trainer bp --seed 0
+tg_C_q0.90_w4_m0.5_r1|--sat_q 0.90 --wq_bits 4 --mismatch 0.5 --form tg --seed 101 --init_seed 101
+pat_C_q0.90_w4_m0.5_r1|--sat_q 0.90 --wq_bits 4 --mismatch 0.5 --trainer pat --seed 101 --init_seed 101
+lv_C_q0.90_w4_m0.5_s1|--sat_q 0.90 --wq_bits 4 --mismatch 0.5 --form lv --seed 1
+C_q0.90_w4_m0.5_bp_s1|--sat_q 0.90 --wq_bits 4 --mismatch 0.5 --trainer bp --seed 1
+tg_C_q0.90_w4_m0.5_r2|--sat_q 0.90 --wq_bits 4 --mismatch 0.5 --form tg --seed 102 --init_seed 102
+pat_C_q0.90_w4_m0.5_r2|--sat_q 0.90 --wq_bits 4 --mismatch 0.5 --trainer pat --seed 102 --init_seed 102
+lv_C_q0.90_w4_m0.5_s2|--sat_q 0.90 --wq_bits 4 --mismatch 0.5 --form lv --seed 2
+C_q0.90_w4_m0.5_bp_s2|--sat_q 0.90 --wq_bits 4 --mismatch 0.5 --trainer bp --seed 2
+tg_D_dyn0.01_r0|--dyn_noise 0.01 --form tg --seed 100 --init_seed 100
+pat_D_dyn0.01_r0|--dyn_noise 0.01 --trainer pat --seed 100 --init_seed 100
+lvd_D_dyn0.01_s0|--dyn_noise 0.01 --form lv --seed 0
+D_dyn0.01_bp_s0|--dyn_noise 0.01 --trainer bp --seed 0
+tg_D_dyn0.01_r1|--dyn_noise 0.01 --form tg --seed 101 --init_seed 101
+pat_D_dyn0.01_r1|--dyn_noise 0.01 --trainer pat --seed 101 --init_seed 101
+lvd_D_dyn0.01_s1|--dyn_noise 0.01 --form lv --seed 1
+D_dyn0.01_bp_s1|--dyn_noise 0.01 --trainer bp --seed 1
+tg_D_dyn0.01_r2|--dyn_noise 0.01 --form tg --seed 102 --init_seed 102
+pat_D_dyn0.01_r2|--dyn_noise 0.01 --trainer pat --seed 102 --init_seed 102
+lvd_D_dyn0.01_s2|--dyn_noise 0.01 --form lv --seed 2
+D_dyn0.01_bp_s2|--dyn_noise 0.01 --trainer bp --seed 2
+tg_D_dyn0.02_r0|--dyn_noise 0.02 --form tg --seed 100 --init_seed 100
+pat_D_dyn0.02_r0|--dyn_noise 0.02 --trainer pat --seed 100 --init_seed 100
+lvd_D_dyn0.02_s0|--dyn_noise 0.02 --form lv --seed 0
+D_dyn0.02_bp_s0|--dyn_noise 0.02 --trainer bp --seed 0
+tg_D_dyn0.02_r1|--dyn_noise 0.02 --form tg --seed 101 --init_seed 101
+pat_D_dyn0.02_r1|--dyn_noise 0.02 --trainer pat --seed 101 --init_seed 101
+lvd_D_dyn0.02_s1|--dyn_noise 0.02 --form lv --seed 1
+D_dyn0.02_bp_s1|--dyn_noise 0.02 --trainer bp --seed 1
+tg_D_dyn0.02_r2|--dyn_noise 0.02 --form tg --seed 102 --init_seed 102
+pat_D_dyn0.02_r2|--dyn_noise 0.02 --trainer pat --seed 102 --init_seed 102
+lvd_D_dyn0.02_s2|--dyn_noise 0.02 --form lv --seed 2
+D_dyn0.02_bp_s2|--dyn_noise 0.02 --trainer bp --seed 2
+tg_D_dyn0.05_r0|--dyn_noise 0.05 --form tg --seed 100 --init_seed 100
+pat_D_dyn0.05_r0|--dyn_noise 0.05 --trainer pat --seed 100 --init_seed 100
+lvd_D_dyn0.05_s0|--dyn_noise 0.05 --form lv --seed 0
+D_dyn0.05_bp_s0|--dyn_noise 0.05 --trainer bp --seed 0
+tg_D_dyn0.05_r1|--dyn_noise 0.05 --form tg --seed 101 --init_seed 101
+pat_D_dyn0.05_r1|--dyn_noise 0.05 --trainer pat --seed 101 --init_seed 101
+lvd_D_dyn0.05_s1|--dyn_noise 0.05 --form lv --seed 1
+D_dyn0.05_bp_s1|--dyn_noise 0.05 --trainer bp --seed 1
+tg_D_dyn0.05_r2|--dyn_noise 0.05 --form tg --seed 102 --init_seed 102
+pat_D_dyn0.05_r2|--dyn_noise 0.05 --trainer pat --seed 102 --init_seed 102
+lvd_D_dyn0.05_s2|--dyn_noise 0.05 --form lv --seed 2
+D_dyn0.05_bp_s2|--dyn_noise 0.05 --trainer bp --seed 2
+tg_C_q0.90_w4_m0.5_dyn0.05_r0|--sat_q 0.90 --wq_bits 4 --mismatch 0.5 --dyn_noise 0.05 --form tg --seed 100 --init_seed 100
+pat_C_q0.90_w4_m0.5_dyn0.05_r0|--sat_q 0.90 --wq_bits 4 --mismatch 0.5 --dyn_noise 0.05 --trainer pat --seed 100 --init_seed 100
+lvd_C_q0.90_w4_m0.5_dyn0.05_s0|--sat_q 0.90 --wq_bits 4 --mismatch 0.5 --dyn_noise 0.05 --form lv --seed 0
+C_q0.90_w4_m0.5_dyn0.05_bp_s0|--sat_q 0.90 --wq_bits 4 --mismatch 0.5 --dyn_noise 0.05 --trainer bp --seed 0
+tg_C_q0.90_w4_m0.5_dyn0.05_r1|--sat_q 0.90 --wq_bits 4 --mismatch 0.5 --dyn_noise 0.05 --form tg --seed 101 --init_seed 101
+pat_C_q0.90_w4_m0.5_dyn0.05_r1|--sat_q 0.90 --wq_bits 4 --mismatch 0.5 --dyn_noise 0.05 --trainer pat --seed 101 --init_seed 101
+lvd_C_q0.90_w4_m0.5_dyn0.05_s1|--sat_q 0.90 --wq_bits 4 --mismatch 0.5 --dyn_noise 0.05 --form lv --seed 1
+C_q0.90_w4_m0.5_dyn0.05_bp_s1|--sat_q 0.90 --wq_bits 4 --mismatch 0.5 --dyn_noise 0.05 --trainer bp --seed 1
+tg_C_q0.90_w4_m0.5_dyn0.05_r2|--sat_q 0.90 --wq_bits 4 --mismatch 0.5 --dyn_noise 0.05 --form tg --seed 102 --init_seed 102
+pat_C_q0.90_w4_m0.5_dyn0.05_r2|--sat_q 0.90 --wq_bits 4 --mismatch 0.5 --dyn_noise 0.05 --trainer pat --seed 102 --init_seed 102
+lvd_C_q0.90_w4_m0.5_dyn0.05_s2|--sat_q 0.90 --wq_bits 4 --mismatch 0.5 --dyn_noise 0.05 --form lv --seed 2
+C_q0.90_w4_m0.5_dyn0.05_bp_s2|--sat_q 0.90 --wq_bits 4 --mismatch 0.5 --dyn_noise 0.05 --trainer bp --seed 2
+tg_D_dyn0.01_b0.5_r0|--dyn_noise 0.01 --beta 0.5 --form tg --seed 100 --init_seed 100
+tg_D_dyn0.01_b0.5_r1|--dyn_noise 0.01 --beta 0.5 --form tg --seed 101 --init_seed 101
+tg_D_dyn0.01_b0.5_r2|--dyn_noise 0.01 --beta 0.5 --form tg --seed 102 --init_seed 102
+tg_D_dyn0.01_b5_r0|--dyn_noise 0.01 --beta 5 --form tg --seed 100 --init_seed 100
+tg_D_dyn0.01_b5_r1|--dyn_noise 0.01 --beta 5 --form tg --seed 101 --init_seed 101
+tg_D_dyn0.01_b5_r2|--dyn_noise 0.01 --beta 5 --form tg --seed 102 --init_seed 102
+tg_D_dyn0.05_b0.5_r0|--dyn_noise 0.05 --beta 0.5 --form tg --seed 100 --init_seed 100
+tg_D_dyn0.05_b0.5_r1|--dyn_noise 0.05 --beta 0.5 --form tg --seed 101 --init_seed 101
+tg_D_dyn0.05_b0.5_r2|--dyn_noise 0.05 --beta 0.5 --form tg --seed 102 --init_seed 102
+tg_D_dyn0.05_b5_r0|--dyn_noise 0.05 --beta 5 --form tg --seed 100 --init_seed 100
+tg_D_dyn0.05_b5_r1|--dyn_noise 0.05 --beta 5 --form tg --seed 101 --init_seed 101
+tg_D_dyn0.05_b5_r2|--dyn_noise 0.05 --beta 5 --form tg --seed 102 --init_seed 102

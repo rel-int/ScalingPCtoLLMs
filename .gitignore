@@ -1,0 +1,23 @@
+__pycache__/
+*.pkl
+*.pkl.*
+*.lock
+*.out
+NGPU
+JOBID
+# datasets (see README: Data)
+pcep/data/tinystories/*.bin*
+pcep/data/tinystories/*.txt*
+*.STOP
+qwen3/data/
+# run outputs
+proxy/results/
+proxy/depth_scaling/
+proxy/figures/fig_*/
+figures/out/
+qwen3/cost/out/
+qwen3/*/train_*.txt
+vit/*/train_*.txt
+# local only
+deploy_key_*.txt
+*.pdf

@@ -1,0 +1,4 @@
+cap8        --spec_cap 8.0 --branch_scale 0
+none        --spec_cap 0 --branch_scale 0
+cap4        --spec_cap 4.0 --branch_scale 0
+cap8_nores  --spec_cap 8.0 --branch_scale 1.0
